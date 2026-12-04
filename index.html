@@ -6,10 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f4f3ef">
-<title>PC Shopping Memo</title>
+<title>ゲーミングPCまわりの買い物メモ</title>
 </head>
-<body>
+<body style="background:#f4f3ef">
 <div id="app">読み込み中...</div>
-<script type="module" src="./app.js"></script>
+
+<script type="module">
+try {
+  await import("./app.js?v=3");
+} catch (error) {
+  document.getElementById("app").textContent =
+    "読み込みエラー：" + error.message;
+  console.error(error);
+}
+</script>
+
 </body>
 </html>
