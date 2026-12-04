@@ -5,189 +5,532 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4f3ef">
+<meta name="robots" content="noindex,nofollow">
 <title>ゲーミングPCまわりの買い物メモ</title>
+
 <style>
-:root{--bg:#f4f3ef;--paper:#fff;--ink:#292929;--muted:#777;--line:#e5e1d9;--accent:#47564a}
+:root{
+--bg:#f4f3ef;
+--paper:#fff;
+--ink:#292929;
+--muted:#777;
+--line:#e5e1d9;
+--accent:#47564a;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.65}
-header{max-width:850px;margin:auto;padding:27px 17px 17px}
-main{max-width:850px;margin:auto;padding:0 13px 45px}
-h1{font-size:25px;line-height:1.35;margin:0 0 8px}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+line-height:1.65;
+}
+header{
+max-width:850px;
+margin:auto;
+padding:30px 18px 15px;
+}
+main{
+max-width:850px;
+margin:auto;
+padding:0 13px 45px;
+}
+h1{
+font-size:25px;
+line-height:1.4;
+margin:6px 0 10px;
+}
 h2{font-size:19px;margin:0 0 12px}
 h3{font-size:19px;margin:0}
 p{margin:7px 0}
-small,.muted,.hint{color:var(--muted);font-size:12px}
-.eyebrow{font-size:10px;letter-spacing:.12em;color:#777;margin:0}
-.panel,.device-card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:13px;scroll-margin-top:65px}
-.target{font-size:13px;color:var(--accent);font-weight:650;background:#f3f5f1;border-radius:8px;padding:8px 10px;margin:12px 0}
-input[type=text],input[type=number],textarea,select{width:100%;padding:11px 12px;border:1px solid #d8d5ce;border-radius:9px;background:white;font:inherit;font-size:16px;color:var(--ink)}
-textarea{min-height:85px;resize:vertical}
-button{font:inherit;cursor:pointer;border:1px solid #c9c6be;background:white;border-radius:9px;padding:9px 12px;color:var(--ink)}
-button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+small,.muted,.hint{
+color:var(--muted);
+font-size:12px;
+}
+.eyebrow{
+font-size:10px;
+letter-spacing:.13em;
+color:#777;
+margin:0;
+}
+.panel,.device-card{
+background:white;
+border:1px solid var(--line);
+border-radius:15px;
+padding:16px;
+margin-bottom:13px;
+scroll-margin-top:75px;
+}
+.target{
+font-size:13px;
+color:var(--accent);
+font-weight:650;
+background:#f3f5f1;
+border-radius:8px;
+padding:9px 11px;
+margin:12px 0;
+}
+input[type=text],
+input[type=number],
+textarea,select{
+width:100%;
+padding:11px 12px;
+border:1px solid #d8d5ce;
+border-radius:9px;
+background:white;
+font:inherit;
+font-size:16px;
+color:var(--ink);
+}
+textarea{
+min-height:85px;
+resize:vertical;
+}
+button{
+font:inherit;
+cursor:pointer;
+border:1px solid #c9c6be;
+background:white;
+border-radius:9px;
+padding:9px 12px;
+color:var(--ink);
+}
+button.primary{
+background:var(--accent);
+color:white;
+border-color:var(--accent);
+}
 button:disabled{opacity:.45}
 .tools{display:grid;gap:9px}
-.tabs{display:flex;gap:7px;overflow-x:auto;padding:8px 0 12px;position:sticky;top:0;background:var(--bg);z-index:3}
-.tabs a{white-space:nowrap;text-decoration:none;color:#333;background:white;border:1px solid var(--line);padding:7px 11px;border-radius:30px;font-size:13px}
+.tabs{
+display:flex;
+gap:7px;
+overflow-x:auto;
+padding:8px 0 12px;
+position:sticky;
+top:0;
+background:var(--bg);
+z-index:3;
+scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{
+white-space:nowrap;
+text-decoration:none;
+color:#333;
+background:white;
+border:1px solid var(--line);
+padding:7px 11px;
+border-radius:30px;
+font-size:13px;
+}
 .table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:430px;font-size:13px}
-th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--line)}
-thead th{background:#faf9f6;color:#555}
+table{
+width:100%;
+border-collapse:collapse;
+min-width:420px;
+font-size:13px;
+}
+th,td{
+text-align:left;
+vertical-align:top;
+padding:9px 7px;
+border-bottom:1px solid var(--line);
+}
+thead th{
+background:#faf9f6;
+color:#555;
+}
 tbody th{white-space:nowrap}
-.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.done-toggle{font-size:12px;flex-shrink:0}
-.done-toggle.done{background:#e9eee8;border-color:#aeb9ad;color:#314333}
+.card-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+}
+.done-toggle{
+font-size:12px;
+flex-shrink:0;
+}
+.done-toggle.done{
+background:#e9eee8;
+border-color:#aeb9ad;
+color:#314333;
+}
 details{margin-top:12px}
-summary{cursor:pointer;font-size:14px;font-weight:650}
-.explain{padding-left:20px;font-size:13px;color:#555}
-.explain li{margin:7px 0}
-.check-row{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
-.check-row input{width:19px;height:19px;accent-color:var(--accent);margin-top:3px}
-.check-row span{display:grid;gap:2px}
-.progress{height:8px;background:#eceae4;border-radius:20px;overflow:hidden;margin:8px 0}
-.progress>div{height:100%;width:0;background:var(--accent);transition:width .2s}
-.compare-list{padding:0;list-style:none}
-.compare-list li{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
-.budget-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.budget-grid label{font-size:12px;color:#666}
-.total{font-size:23px;font-weight:750}
-.notice{background:#f5f3ee;border-left:3px solid #b7b1a5;border-radius:5px;padding:10px 12px;font-size:12px;margin-top:12px}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.comment{padding:12px;background:#f7f6f2;border-radius:9px;margin:8px 0;overflow-wrap:anywhere}
-.comment-body{white-space:pre-wrap;font-size:14px}
-.price{font-weight:bold;color:var(--accent)}
-.status{display:flex;align-items:center;gap:7px;font-size:12px;color:#777;margin:10px 0}
-.dot{width:8px;height:8px;border-radius:50%;background:#aaa}
+summary{
+cursor:pointer;
+font-size:14px;
+font-weight:650;
+}
+.explain{
+padding-left:20px;
+font-size:13px;
+color:#555;
+}
+.explain li{margin:8px 0}
+.check-row{
+display:flex;
+gap:11px;
+align-items:flex-start;
+padding:12px 0;
+border-bottom:1px solid var(--line);
+}
+.check-row input{
+width:19px;
+height:19px;
+accent-color:var(--accent);
+margin-top:3px;
+}
+.check-row span{
+display:grid;
+gap:2px;
+}
+.progress{
+height:8px;
+background:#eceae4;
+border-radius:20px;
+overflow:hidden;
+margin:8px 0;
+}
+.progress>div{
+height:100%;
+width:0;
+background:var(--accent);
+transition:width .2s;
+}
+.compare-list{
+padding:0;
+list-style:none;
+}
+.compare-list li{
+padding:12px 0;
+border-bottom:1px solid var(--line);
+font-size:13px;
+overflow-wrap:anywhere;
+}
+.budget-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+}
+.budget-grid label{
+font-size:12px;
+color:#666;
+}
+.total{
+font-size:23px;
+font-weight:750;
+}
+.notice{
+background:#f5f3ee;
+border-left:3px solid #b7b1a5;
+border-radius:5px;
+padding:10px 12px;
+font-size:12px;
+margin-top:12px;
+}
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-top:10px;
+}
+.comment{
+padding:12px;
+background:#f7f6f2;
+border-radius:9px;
+margin:8px 0;
+overflow-wrap:anywhere;
+}
+.comment-body{
+white-space:pre-wrap;
+font-size:14px;
+}
+.price{
+font-weight:bold;
+color:var(--accent);
+}
+.status{
+display:flex;
+align-items:center;
+gap:7px;
+font-size:12px;
+color:#777;
+margin:12px 0;
+}
+.dot{
+width:8px;
+height:8px;
+border-radius:50%;
+background:#aaa;
+}
 .dot.online{background:#51815b}
 .dot.error{background:#b74c40}
-footer{text-align:center;color:#888;font-size:12px;padding:15px}
+.overview{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+.overview-box{
+background:#fff;
+border:1px solid var(--line);
+border-radius:12px;
+padding:13px;
+}
+.overview-value{
+font-size:23px;
+font-weight:700;
+color:var(--accent);
+}
+footer{
+text-align:center;
+color:#888;
+font-size:11px;
+padding:15px;
+letter-spacing:.1em;
+}
 [hidden]{display:none!important}
-@media(min-width:650px){header{padding-top:40px}main{padding-left:20px;padding-right:20px}.panel,.device-card{padding:21px}.tools{grid-template-columns:1fr 1fr}}
+@media(min-width:650px){
+header{padding-top:40px}
+main{padding-left:20px;padding-right:20px}
+.panel,.device-card{padding:21px}
+.tools{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<p class="eyebrow">OUR PC SETUP NOTE</p>
+<p class="eyebrow">MY PC SETUP NOTE</p>
+
 <h1>ゲーミングPCまわりの<br>買い物メモ</h1>
-<p class="muted">店でスペックを見比べたり、気になる商品を一緒に記録するページ。</p>
-<p class="hint">PC本体：Ryzen 7 9700X / RTX 5070 / メモリ32GB</p>
-</header>
-<main>
-<section class="panel" id="share">
-<p class="eyebrow">SHARED SPACE</p>
-<h2>共有スペース</h2>
+
+<p class="muted">
+気になる商品やスペックをまとめておくためのメモ。
+</p>
+
+<p class="hint">
+Ryzen 7 9700X / RTX 5070 / メモリ32GB
+</p>
+
 <div class="status">
 <span class="dot" id="statusDot"></span>
-<span id="syncStatus">接続中...</span>
+<span id="syncStatus">読み込み中...</span>
 </div>
+
 <div id="createArea" hidden>
-<button class="primary" id="createRoom">共有スペースを作成</button>
+<button class="primary" id="createRoom">
+買い物メモを作成する
+</button>
 </div>
-<div id="shareArea" hidden>
-<input id="shareUrl" type="text" readonly>
-<div class="actions">
-<button class="primary" id="copyLink">共有リンクをコピー</button>
-<button id="shareLink">友達に送る</button>
+
+<div class="overview">
+<div class="overview-box">
+<small>購入済みデバイス</small>
+<div class="overview-value" id="purchasedCount">0 / 8</div>
+</div>
+
+<div class="overview-box">
+<small>候補商品の合計</small>
+<div class="overview-value" id="overviewTotal">0円</div>
 </div>
 </div>
-<div class="notice">
-ログイン不要。リンクを知っている人は閲覧・編集できます。共同編集の変更内容・日時・ブラウザ識別名は管理者が確認できる履歴として保存されます。個人情報は入力しないでください。
-</div>
-</section>
+</header>
+
+<main>
 
 <nav class="tabs">
-<a href="#share">共有</a>
-<a href="#tools">検索</a>
 <a href="#checklist">チェック</a>
 <a href="#compare">商品比較</a>
 <a href="#budget">予算</a>
-<a href="#comments">コメント</a>
+<a href="#comments">自由メモ</a>
 <a href="#devices">性能目安</a>
 </nav>
 
-<section class="panel" id="tools">
-<h2>デバイスを探す</h2>
-<input id="search" type="text" placeholder="例：Hz、DPI、無線、モニター">
-</section>
-
 <section class="panel" id="checklist">
+
+<p class="eyebrow">CHECKLIST</p>
 <h2>店頭チェックリスト</h2>
-<p class="hint">チェックした内容は全員に反映されます。</p>
-<div class="progress"><div id="progressBar"></div></div>
+
+<p class="hint">
+購入前に確認しておきたい項目。
+</p>
+
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+
 <p class="hint" id="progressText">0 / 8 完了</p>
+
 <div id="checkRows"></div>
-<button id="resetChecks" data-edit disabled>チェックをリセット</button>
+
+<div class="actions">
+<button id="resetChecks" data-edit disabled>
+チェックをリセット
+</button>
+</div>
+
 </section>
 
 <section class="panel" id="compare">
-<h2>候補商品を比較メモ</h2>
-<p class="hint">最大4件の商品を登録できます。</p>
+
+<p class="eyebrow">COMPARE</p>
+<h2>候補商品の比較メモ</h2>
+
+<p class="hint">
+気になる商品を最大4件まで登録できます。
+</p>
+
 <div class="tools">
+
 <label class="hint">商品名
-<input id="itemName" type="text" maxlength="100" placeholder="例：27インチ WQHDモニター">
+<input id="itemName" type="text" maxlength="100"
+placeholder="例：27インチ WQHDモニター">
 </label>
+
 <label class="hint">価格（円）
-<input id="itemPrice" type="number" min="0" max="10000000" placeholder="39800">
+<input id="itemPrice" type="number"
+min="0" max="10000000" placeholder="39800">
 </label>
+
 <label class="hint">主なスペック
-<input id="itemSpec" type="text" maxlength="200" placeholder="WQHD / 180Hz / IPS">
+<input id="itemSpec" type="text" maxlength="200"
+placeholder="WQHD / 180Hz / IPS">
 </label>
+
 <label class="hint">メモ
-<input id="itemMemo" type="text" maxlength="300" placeholder="発色が好み、保証3年">
+<input id="itemMemo" type="text" maxlength="300"
+placeholder="発色が好み、保証3年">
 </label>
+
 </div>
-<p><button class="primary" id="addItem" data-edit disabled>候補に追加</button></p>
+
+<p>
+<button class="primary" id="addItem" data-edit disabled>
+候補に追加
+</button>
+</p>
+
 <ul class="compare-list" id="compareList"></ul>
-<p class="hint" id="itemTotal">候補商品の合計：0円</p>
+
+<p class="hint" id="itemTotal">
+候補商品の合計：0円
+</p>
+
 </section>
 
 <section class="panel" id="budget">
+
+<p class="eyebrow">BUDGET</p>
 <h2>予算メモ</h2>
+
 <div class="budget-grid">
+
 <label>予算（円）
-<input id="budgetLimit" type="number" min="0" max="10000000" placeholder="50000">
+<input id="budgetLimit" type="number"
+min="0" max="10000000" placeholder="50000">
 </label>
-<label>今回の購入予定額（円）
-<input id="plannedCost" type="number" min="0" max="10000000" placeholder="39800">
+
+<label>購入予定額（円）
+<input id="plannedCost" type="number"
+min="0" max="10000000" placeholder="39800">
 </label>
+
 </div>
+
 <p class="total" id="budgetResult">差額：—</p>
+
 <div class="actions">
-<button class="primary" id="saveBudget" data-edit disabled>予算を保存</button>
-<button id="useTotal" data-edit disabled>候補商品の合計を反映</button>
+<button class="primary" id="saveBudget" data-edit disabled>
+予算を保存
+</button>
+
+<button id="useTotal" data-edit disabled>
+候補商品の合計を反映
+</button>
 </div>
-<p class="hint">保存すると全員に反映されます。</p>
+
 </section>
 
 <section class="panel" id="comments">
-<h2>みんなのコメント</h2>
-<input id="nickname" type="text" maxlength="30" placeholder="ニックネーム（任意）">
-<p><textarea id="commentInput" maxlength="500" placeholder="コメントを書く"></textarea></p>
-<button class="primary" id="postComment" data-edit disabled>コメントを投稿</button>
+
+<p class="eyebrow">FREE NOTE</p>
+<h2>自由メモ</h2>
+
+<p class="hint">
+気になったことや、あとで確認したいことなど。
+</p>
+
+<textarea id="commentInput" maxlength="500"
+placeholder="自由にメモを書く"></textarea>
+
+<p>
+<button class="primary" id="postComment" data-edit disabled>
+メモを保存
+</button>
+</p>
+
 <div id="commentList"></div>
+
 </section>
 
 <section id="devices">
+
+<p class="eyebrow">DEVICE GUIDE</p>
 <h2>デバイス別の性能目安</h2>
+
+<section class="panel">
+<input id="search" type="text"
+placeholder="例：Hz、DPI、無線、モニター">
+<p class="hint" id="searchResult">8件のデバイス</p>
+</section>
+
 <div id="deviceCards"></div>
+
 </section>
 
 <section class="panel">
+
+<p class="eyebrow">SHOPPING GUIDE</p>
 <h2>買う順番の目安</h2>
-<p>まずはモニター。その次にマウス・マウスパッド、キーボード、ヘッドセット。アームやスピーカー、USBハブは必要になってからでもOK。</p>
-<div class="notice">数値は店頭で比べるための目安。必須条件ではないよ。モニターはPC側の端子・ケーブル・解像度によって出せる最大Hzが変わるので確認。</div>
+
+<p>① モニター</p>
+<p>② マウス・マウスパッド</p>
+<p>③ キーボード</p>
+<p>④ ヘッドセット</p>
+<p>⑤ その他の周辺機器</p>
+
+<div class="notice">
+記載している数値は商品を比較するための目安。
+すべてを満たす必要はないので、価格や使いやすさも含めて選ぶこと。
+</div>
+
 </section>
+
 </main>
-<footer>PC SETUP NOTE ｜ 共同編集版</footer>
+
+<footer>MY PC SETUP NOTE</footer>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
 import {
-getFirestore,doc,collection,onSnapshot,
-runTransaction,serverTimestamp
+initializeApp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+getFirestore,
+doc,
+collection,
+onSnapshot,
+runTransaction,
+serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyDM8ttDzsuXNML1T0qTtRBUjFn9vu6vtco",
+apiKey:"AIzaSyDM8ttDzsuXNML1T0tRBUjFn9vu6vtco",
 authDomain:"pc-shopping-memo.firebaseapp.com",
 projectId:"pc-shopping-memo",
 storageBucket:"pc-shopping-memo.firebasestorage.app",
@@ -203,141 +546,163 @@ const devices=[
 {
 name:"モニター",
 target:"27インチ / WQHD / 180Hzを中心に",
-check:"サイズ・解像度・Hz・応答速度の測定方式・端子ごとの最大Hz・VRR",
+check:"サイズ・解像度・Hz・応答速度・端子・VRR",
 rows:[
 ["サイズ・解像度","27インチ / WQHD","27インチ / 4K"],
 ["リフレッシュレート","180Hz","240Hz以上"],
-["応答速度","1msクラス","0.5msクラス（測定方法も確認）"],
-["パネル","IPS系","OLEDなども候補"]
+["応答速度","1msクラス","0.5msクラス"],
+["パネル","IPS系","OLEDなど"]
 ],
 terms:[
-"Hz：1秒間に画面を書き換える回数。高いほど動きが滑らか。",
-"ms：画素の色が切り替わる速さ。小さいほど残像を抑えやすいが、メーカーごとに測定方法が違う。",
-"解像度：画面の細かさ。フルHD＝1920×1080、WQHD＝2560×1440、4K＝3840×2160。高解像度ほどPCへの負荷も上がる。",
-"VRR：PCの描画に画面更新を合わせ、ズレやカクつきを抑えやすくする機能。"
+"リフレッシュレート（Hz）：1秒間に画面を書き換える回数。高いほど動きが滑らかに見える。",
+"応答速度（ms）：画素の色が切り替わる速さ。遅いと残像が出やすくなる。測定方法にも注意。",
+"解像度：画面の細かさ。フルHDは1920×1080、WQHDは2560×1440、4Kは3840×2160。",
+"解像度が高いほど映像が細かくなるが、PCへの負荷も大きくなる。",
+"IPS：色や視野角に優れた液晶方式。",
+"OLED：黒の表現や応答速度に優れるが、価格や焼き付きにも注意。",
+"VRR：PCの描画に画面更新を合わせ、画面のズレやカクつきを抑える機能。",
+"HDMI・DisplayPort：映像を送る端子。端子やケーブルによって最大Hzが変わる。"
 ]
 },
 {
 name:"マウス",
-target:"60〜70g・1,000Hzあたりを基準に",
-check:"重さ・握りやすさ・接続方式・ポーリングレート・ボタン配置",
+target:"60〜70g / 1,000Hzを基準に",
+check:"重さ・握りやすさ・接続方式・ボタン配置",
 rows:[
-["重さ","60〜70g","40〜55g"],
+["重量","60〜70g","40〜55g"],
 ["接続","2.4GHz無線 / 有線","低遅延ワイヤレス"],
 ["ポーリングレート","1,000Hz","4,000〜8,000Hz"],
-["DPI","調整できれば十分","最大値は重視しすぎない"]
+["DPI","調整可能","最大値より使いやすさ"]
 ],
 terms:[
-"重量：本体の重さ。軽いと振りやすい傾向があるけど、軽すぎると落ち着かない人もいる。",
-"DPI：マウスを動かしたときのカーソル移動量の設定。数字が大きいほど高性能というわけではない。",
-"ポーリングレート：マウスがPCへ位置情報を送る回数。1,000Hzなら理論上1秒に1,000回。",
-"2.4GHz無線：専用USBレシーバーで接続する方式。ゲームではBluetoothより低遅延な製品が多い。"
+"重量：軽いほど素早く動かしやすい傾向がある。ただし軽すぎると操作しにくい場合もある。",
+"DPI：マウスを動かしたときのカーソル移動量。高いほど少ない動きで大きく移動する。",
+"ポーリングレート：PCに位置情報を送る頻度。1,000Hzなら理論上1秒に1,000回。",
+"2.4GHz無線：専用USBレシーバーを使う接続方式。Bluetoothより低遅延な製品が多い。",
+"握りやすさ：手の大きさや持ち方との相性。実際に握って確認するのがおすすめ。"
 ]
 },
 {
 name:"キーボード",
-target:"75% / TKL・メカニカルを基準に",
-check:"サイズ・キー方式・Rapid Trigger・配列・打鍵感",
+target:"75% / TKL / メカニカル",
+check:"サイズ・キー方式・配列・打鍵感",
 rows:[
 ["方式","メカニカル","磁気式"],
 ["サイズ","75% / TKL","60〜75%"],
 ["接続","USB有線","有線・無線対応"],
-["機能","Nキーロールオーバー","Rapid Trigger対応"]
+["機能","同時押し対応","Rapid Trigger"]
 ],
 terms:[
-"メカニカル：キーごとに独立したスイッチがあるタイプ。押し心地や音に種類がある。",
-"磁気式：磁石の位置を読み取ってキーの押し込み量を検出するタイプ。",
-"Rapid Trigger：キーを戻し始めたところで入力を解除し、再度押すと入力する機能。",
-"TKL：テンキーなし。75%や60%はさらにコンパクト。Nキーロールオーバーは複数キー同時押しを認識しやすくする機能。"
+"メカニカル：キーごとに独立したスイッチがあり、押し心地や音に種類がある。",
+"磁気式：磁石の位置を読み取り、キーの押し込み量を検出する方式。",
+"Rapid Trigger：キーを戻す動きに合わせて入力を解除できる機能。",
+"TKL：テンキーがないサイズ。75%や60%はさらにコンパクト。",
+"Nキーロールオーバー：複数のキーを同時に押しても認識できる機能。",
+"日本語配列と英語配列ではキーの配置が異なるので注意。"
 ]
 },
 {
 name:"ヘッドセット",
-target:"300g以下・有線または2.4GHz無線を基準に",
-check:"重さ・側圧・接続方式・マイク・バッテリー",
+target:"300g以下 / 有線または2.4GHz無線",
+check:"重さ・側圧・接続方式・マイク",
 rows:[
 ["接続","有線 / 2.4GHz無線","低遅延ワイヤレス"],
-["重さ","300g以下","250g前後"],
+["重量","300g以下","250g前後"],
 ["バッテリー","40時間以上","60時間以上"],
 ["マイク","ノイズ低減","着脱式・高品質"]
 ],
 terms:[
 "定位：音が前後左右のどこから聞こえるか分かりやすいこと。",
-"ステレオ：左右2つの音声。仮想7.1chは立体的に聞こえるようにする処理で、数字だけで良し悪しは決まらない。",
-"店頭では側圧、耳の収まり、メガネとの相性、マイク音質を試す。"
+"側圧：頭を左右から締め付ける力。強すぎると長時間の使用で疲れやすい。",
+"7.1ch：立体的な音を表現する仕組み。仮想7.1chはソフトウェアなどで再現する。",
+"ノイズ低減：周囲の雑音を抑える機能。",
+"バッテリー時間は無線モデルを選ぶ場合に確認。"
 ]
 },
 {
 name:"マウスパッド",
-target:"900×400mm前後・布製を基準に",
+target:"900×400mm前後 / 布製",
 check:"サイズ・素材・滑りやすさ・厚さ",
 rows:[
-["サイズ","900×400mm前後","1,000×500mm前後"],
+["サイズ","900×400mm前後","1000×500mm前後"],
 ["厚さ","3〜4mm","4〜5mm"],
 ["素材","布製","ガラス・特殊素材"],
 ["滑り","コントロール系","スピード系"]
 ],
 terms:[
-"コントロール系：マウスを止めやすいタイプ。スピード系：滑り出しが軽いタイプ。",
-"マウスを大きく動かすなら横幅を広めに。布製は初めて選ぶときにも扱いやすい。"
+"コントロール系：マウスを止めやすいタイプ。",
+"スピード系：滑り出しが軽く、素早く動かしやすいタイプ。",
+"厚さ：机の凹凸を吸収しやすくなるが、好みもある。",
+"机の奥行きと横幅を測ってから購入すること。"
 ]
 },
 {
 name:"スピーカー",
-target:"10〜20W程度・2.0chを基準に",
-check:"実際の音・接続端子・電源・音量調整",
+target:"10〜20W程度 / 2.0ch",
+check:"音質・接続端子・電源・音量調整",
 rows:[
 ["出力","10〜20W程度","30W以上"],
 ["構成","2.0ch","2.1ch"],
-["接続","USB / 3.5mm","Bluetoothも対応"]
+["接続","USB / 3.5mm","Bluetooth対応"]
 ],
 terms:[
-"W（ワット）：出力の目安。ただしW数が大きいだけで音質が良いとは限らない。",
-"2.0ch：左右2台。2.1ch：左右スピーカーに低音用サブウーファーを追加した構成。"
+"W（ワット）：出力の目安。数字が大きいだけで音質が良いとは限らない。",
+"2.0ch：左右2台のスピーカー。",
+"2.1ch：左右のスピーカーに低音用サブウーファーを加えた構成。",
+"Bluetooth接続では製品によって音の遅延が発生する。"
 ]
 },
 {
 name:"モニターアーム",
 target:"モニター重量・VESA・机の厚さを確認",
-check:"本体重量・VESA・耐荷重・机に取り付け可能か",
+check:"耐荷重・VESA・机への取り付け",
 rows:[
-["対応サイズ","27インチ対応か","インチだけで決めない"],
-["耐荷重","モニター本体の重量","範囲内か確認"],
+["対応サイズ","27インチ対応","実際の重量も確認"],
+["耐荷重","モニター重量に適合","対応範囲を確認"],
 ["VESA","75×75 / 100×100","背面の穴を確認"],
-["方式","ガススプリング式","机の厚さも確認"]
+["方式","ガススプリング式","可動範囲を確認"]
 ],
 terms:[
-"VESA：モニター背面の取付穴の間隔を定めた規格。耐荷重：アームが支えられる重さ。",
-"モニターの重量、机の厚さ、クランプを付ける場所もチェック。"
+"VESA：モニター背面の取り付け穴の間隔を定めた規格。",
+"耐荷重：アームが支えられる重さ。最低重量と最大重量の両方を確認。",
+"クランプ：机の端を挟んで固定する方式。",
+"ガススプリング：モニターの高さや位置を調整しやすい方式。",
+"机の材質や厚さによっては取り付けできない場合がある。"
 ]
 },
 {
 name:"USBハブ",
-target:"4〜7ポート・5Gbpsをひとつの目安に",
-check:"ポート数・5/10Gbps・電源方式・必要な端子",
+target:"4〜7ポート / 5Gbpsを目安に",
+check:"ポート数・転送速度・電源方式",
 rows:[
 ["転送速度","5Gbps","10Gbps"],
 ["ポート数","4〜7ポート","必要数に合わせる"],
 ["電源","用途に合わせる","セルフパワー式"]
 ],
 terms:[
-"Gbps：データ転送速度の単位。5Gbpsや10Gbpsは規格上の理論値。",
-"バスパワー：PCのUSB端子から電力をもらう方式。セルフパワー：別の電源を使う方式。"
+"Gbps：データ転送速度の単位。数字は規格上の理論値。",
+"バスパワー：PCのUSB端子から電力を受け取る方式。",
+"セルフパワー：ACアダプターなど別の電源を使う方式。",
+"USB Type-Cは端子の形状。形状だけでは転送速度は判断できない。"
 ]
 }
 ];
 
 function randomId(bytes=32){
-return Array.from(crypto.getRandomValues(new Uint8Array(bytes)),
-n=>n.toString(16).padStart(2,"0")).join("");
+return Array.from(
+crypto.getRandomValues(new Uint8Array(bytes)),
+n=>n.toString(16).padStart(2,"0")
+).join("");
 }
 
 function localGet(key){
-try{return localStorage.getItem(key)}catch{return null}
+try{return localStorage.getItem(key)}
+catch{return null}
 }
 
 function localSet(key,value){
-try{localStorage.setItem(key,value)}catch{}
+try{localStorage.setItem(key,value)}
+catch{}
 }
 
 function loadLocal(key,fallback){
@@ -346,30 +711,43 @@ catch{return fallback}
 }
 
 let browserId=localGet("pcmemo_browser");
+
 if(!browserId){
 browserId=randomId(6);
 localSet("pcmemo_browser",browserId);
 }
 
 function actor(){
-const name=$("nickname").value.trim().slice(0,30);
-return (name||"利用者")+" ["+browserId+"]";
+return "利用者 ["+browserId+"]";
 }
 
 const defaults=()=>({
-checks:{},purchased:[],items:[],
-budgetLimit:"",plannedCost:"",comments:[]
+checks:{},
+purchased:[],
+items:[],
+budgetLimit:"",
+plannedCost:"",
+comments:[]
 });
 
 function normalize(raw){
 const d=raw||{};
+
 return {
-checks:d.checks&&typeof d.checks==="object"&&!Array.isArray(d.checks)?d.checks:{},
-purchased:Array.isArray(d.purchased)?d.purchased.filter(x=>typeof x==="string"):[],
-items:Array.isArray(d.items)?d.items.filter(x=>x&&typeof x==="object").slice(0,4):[],
+checks:d.checks&&typeof d.checks==="object"
+&&!Array.isArray(d.checks)?d.checks:{},
+
+purchased:Array.isArray(d.purchased)?
+d.purchased.filter(x=>typeof x==="string"):[],
+
+items:Array.isArray(d.items)?
+d.items.filter(x=>x&&typeof x==="object").slice(0,4):[],
+
 budgetLimit:String(d.budgetLimit??""),
 plannedCost:String(d.plannedCost??""),
-comments:Array.isArray(d.comments)?d.comments.filter(x=>x&&typeof x==="object").slice(-100):[]
+
+comments:Array.isArray(d.comments)?
+d.comments.filter(x=>x&&typeof x==="object").slice(-100):[]
 };
 }
 
@@ -381,8 +759,10 @@ let budgetDirty=false;
 
 function node(tag,text,cls){
 const el=document.createElement(tag);
+
 if(text!==undefined)el.textContent=text;
 if(cls)el.className=cls;
+
 return el;
 }
 
@@ -402,12 +782,14 @@ return Number(n||0).toLocaleString("ja-JP")+"円";
 }
 
 function validMoney(v){
-return v!==""&&Number.isFinite(Number(v))&&
-Number(v)>=0&&Number(v)<=10000000;
+return v!==""&&Number.isFinite(Number(v))
+&&Number(v)>=0&&Number(v)<=10000000;
 }
 
 function itemSum(){
-return state.items.reduce((sum,it)=>sum+(Number(it.price)||0),0);
+return state.items.reduce(
+(sum,it)=>sum+(Number(it.price)||0),0
+);
 }
 
 function makeUrl(id){
@@ -419,38 +801,57 @@ return url.href;
 }
 
 function historyChanges(before,after){
+
 const logs=[];
 
 function add(category,action,a,b){
 if(JSON.stringify(a)===JSON.stringify(b))return;
+
 logs.push({
-category,action,
+category,
+action,
 before:a??null,
 after:b??null
 });
 }
 
 devices.forEach(d=>{
-const name=d.name;
-add("チェックリスト",name+"の確認状況を変更",
-!!before.checks[name]?"確認済み":"未確認",
-!!after.checks[name]?"確認済み":"未確認");
 
-add("購入状況",name+"の購入状況を変更",
+const name=d.name;
+
+add(
+"チェックリスト",
+name+"の確認状況を変更",
+before.checks[name]?"確認済み":"未確認",
+after.checks[name]?"確認済み":"未確認"
+);
+
+add(
+"購入状況",
+name+"の購入状況を変更",
 before.purchased.includes(name)?"購入済み":"未購入",
-after.purchased.includes(name)?"購入済み":"未購入");
+after.purchased.includes(name)?"購入済み":"未購入"
+);
+
 });
 
-add("予算","予算を変更",
+add(
+"予算",
+"予算を変更",
 before.budgetLimit===""?"未設定":yen(before.budgetLimit),
-after.budgetLimit===""?"未設定":yen(after.budgetLimit));
+after.budgetLimit===""?"未設定":yen(after.budgetLimit)
+);
 
-add("予算","購入予定額を変更",
+add(
+"予算",
+"購入予定額を変更",
 before.plannedCost===""?"未設定":yen(before.plannedCost),
-after.plannedCost===""?"未設定":yen(after.plannedCost));
+after.plannedCost===""?"未設定":yen(after.plannedCost)
+);
 
 function itemText(it){
 if(!it)return "なし";
+
 return [
 it.name,
 yen(it.price),
@@ -460,31 +861,80 @@ it.memo||""
 }
 
 before.items.forEach(it=>{
+
 const next=after.items.find(x=>x.id===it.id);
+
 if(!next){
-add("商品比較","候補商品を削除",itemText(it),"なし");
+
+add(
+"商品比較",
+"候補商品を削除",
+itemText(it),
+"なし"
+);
+
 }else{
-add("商品比較","候補商品を編集",itemText(it),itemText(next));
+
+add(
+"商品比較",
+"候補商品を編集",
+itemText(it),
+itemText(next)
+);
+
 }
 });
 
 after.items.forEach(it=>{
+
 if(!before.items.some(x=>x.id===it.id)){
-add("商品比較","候補商品を追加","なし",itemText(it));
+
+add(
+"商品比較",
+"候補商品を追加",
+"なし",
+itemText(it)
+);
+
 }
 });
 
 before.comments.forEach(c=>{
-if(!after.comments.some(x=>x.id===c.id)){
-add("コメント","コメントを削除・整理",
-(c.name||"名無し")+"："+c.text,"なし");
+
+const next=after.comments.find(x=>x.id===c.id);
+
+if(!next){
+
+add(
+"コメント",
+"自由メモを削除・整理",
+c.text,
+"なし"
+);
+
+}else{
+
+add(
+"コメント",
+"自由メモを編集",
+c.text,
+next.text
+);
+
 }
 });
 
 after.comments.forEach(c=>{
+
 if(!before.comments.some(x=>x.id===c.id)){
-add("コメント","コメントを投稿",
-"なし",(c.name||"名無し")+"："+c.text);
+
+add(
+"コメント",
+"自由メモを追加",
+"なし",
+c.text
+);
+
 }
 });
 
@@ -492,17 +942,24 @@ return logs;
 }
 
 async function mutate(change){
+
 if(!roomRef||!ready||busy)return false;
 
 busy=true;
 updateControls();
 status("保存中...");
+
 const who=actor();
 
 try{
+
 await runTransaction(db,async tx=>{
+
 const snap=await tx.get(roomRef);
-if(!snap.exists())throw new Error("共有スペースがありません");
+
+if(!snap.exists()){
+throw new Error("買い物メモが見つかりません");
+}
 
 const before=normalize(snap.data());
 const next=JSON.parse(JSON.stringify(before));
@@ -510,6 +967,7 @@ const next=JSON.parse(JSON.stringify(before));
 change(next);
 
 const logs=historyChanges(before,next);
+
 if(!logs.length)return;
 
 tx.set(roomRef,{
@@ -518,88 +976,143 @@ updatedAt:serverTimestamp()
 });
 
 logs.forEach(log=>{
+
 const ref=doc(collection(roomRef,"history"));
+
 tx.set(ref,{
 ...log,
 actor:who,
 createdAt:serverTimestamp()
 });
-});
+
 });
 
-status("保存しました","online");
+});
+
+status("保存済み","online");
+
 return true;
+
 }catch(e){
+
 console.error(e);
 status("保存できませんでした","error");
-alert(e.message||"通信状況を確認してね");
+
+alert(e.message||"通信状況を確認してください");
+
 return false;
+
 }finally{
+
 busy=false;
 render();
+
 }
 }
 
 function renderDevices(){
+
 devices.forEach((d,i)=>{
+
 const label=node("label",undefined,"check-row");
 const check=document.createElement("input");
+
 check.type="checkbox";
 check.dataset.check=d.name;
 check.dataset.edit="";
 check.disabled=true;
 
 check.onchange=()=>{
+
 const value=check.checked;
-mutate(s=>{s.checks[d.name]=value});
+
+mutate(s=>{
+s.checks[d.name]=value;
+});
+
 };
 
 const span=node("span");
-span.append(node("b",d.name),node("small",d.check));
+
+span.append(
+node("b",d.name),
+node("small",d.check)
+);
+
 label.append(check,span);
 $("checkRows").append(label);
 
 const card=node("article",undefined,"device-card");
+
 card.dataset.search=JSON.stringify(d).toLowerCase();
 
 const top=node("div",undefined,"card-top");
 const heading=node("div");
+
 heading.append(
-node("p","DEVICE "+String(i+1).padStart(2,"0"),"eyebrow"),
+node(
+"p",
+"DEVICE "+String(i+1).padStart(2,"0"),
+"eyebrow"
+),
 node("h3",d.name)
 );
 
-const btn=node("button","購入済みにする","done-toggle");
+const btn=node(
+"button",
+"購入済みにする",
+"done-toggle"
+);
+
 btn.dataset.device=d.name;
 btn.dataset.edit="";
 btn.disabled=true;
 
 btn.onclick=()=>mutate(s=>{
+
 s.purchased=s.purchased.includes(d.name)?
 s.purchased.filter(x=>x!==d.name):
 [...s.purchased,d.name];
+
 });
 
 top.append(heading,btn);
-card.append(top,node("p",d.target,"target"));
+
+card.append(
+top,
+node("p",d.target,"target")
+);
 
 const wrap=node("div",undefined,"table-scroll");
 const table=node("table");
 const thead=node("thead");
 const tr=node("tr");
 
-["見るところ","まずはこの辺","上位を狙うなら"].forEach(t=>{
+[
+"見るところ",
+"まずはこの辺",
+"上位を狙うなら"
+].forEach(t=>{
+
 tr.append(node("th",t));
+
 });
 
 thead.append(tr);
 table.append(thead);
+
 const tbody=node("tbody");
 
 d.rows.forEach(r=>{
+
 const row=node("tr");
-r.forEach((v,j)=>row.append(node(j===0?"th":"td",v)));
+
+r.forEach((v,j)=>{
+row.append(node(j===0?"th":"td",v));
+});
+
 tbody.append(row);
+
 });
 
 table.append(tbody);
@@ -607,53 +1120,91 @@ wrap.append(table);
 card.append(wrap);
 
 const details=node("details");
-details.append(node("summary","用語・選び方の説明"));
+
+details.append(
+node("summary","用語・選び方の説明")
+);
+
 const ul=node("ul",undefined,"explain");
-d.terms.forEach(t=>ul.append(node("li",t)));
+
+d.terms.forEach(t=>{
+ul.append(node("li",t));
+});
+
 details.append(ul);
 card.append(details);
+
 $("deviceCards").append(card);
+
 });
 }
 
 function render(){
-const checks=[...document.querySelectorAll("[data-check]")];
+
+const checks=[
+...document.querySelectorAll("[data-check]")
+];
 
 checks.forEach(el=>{
 el.checked=!!state.checks[el.dataset.check];
 });
 
 const n=checks.filter(el=>el.checked).length;
-$("progressBar").style.width=(n/checks.length*100)+"%";
-$("progressText").textContent=n+" / "+checks.length+" 完了";
+
+$("progressBar").style.width=
+(n/(checks.length||1)*100)+"%";
+
+$("progressText").textContent=
+n+" / "+checks.length+" 完了";
 
 document.querySelectorAll("[data-device]").forEach(btn=>{
+
 const done=state.purchased.includes(btn.dataset.device);
+
 btn.classList.toggle("done",done);
-btn.textContent=done?"購入済み ✓":"購入済みにする";
+
+btn.textContent=done?
+"購入済み ✓":
+"購入済みにする";
+
 });
+
+$("purchasedCount").textContent=
+devices.filter(d=>state.purchased.includes(d.name)).length
++" / "+devices.length;
+
+$("overviewTotal").textContent=yen(itemSum());
 
 renderItems();
 renderComments();
 
 if(!budgetDirty){
+
 $("budgetLimit").value=state.budgetLimit;
 $("plannedCost").value=state.plannedCost;
+
 }
 
 updateBudget();
 updateControls();
+
 }
 
 function renderItems(){
+
 const ul=$("compareList");
 ul.replaceChildren();
 
 if(!state.items.length){
-ul.append(node("li","まだ候補は登録されていません。","hint"));
+
+ul.append(
+node("li","まだ候補は登録されていません。","hint")
+);
+
 }
 
 state.items.forEach(it=>{
+
 const li=node("li");
 
 li.append(
@@ -664,23 +1215,40 @@ node("div",String(it.memo||""),"muted")
 );
 
 const actions=node("div",undefined,"actions");
+
 const edit=node("button","編集");
 edit.dataset.edit="";
 
 edit.onclick=()=>{
+
 const name=prompt("商品名",it.name);
+
 if(name===null||!name.trim())return;
+
 const price=prompt("価格（円）",it.price);
+
 if(price===null)return;
-if(!validMoney(price)){alert("価格を確認してね");return}
+
+if(!validMoney(price)){
+alert("価格を確認してください");
+return;
+}
+
 const spec=prompt("スペック",it.spec||"");
+
 if(spec===null)return;
+
 const memo=prompt("メモ",it.memo||"");
+
 if(memo===null)return;
 
 mutate(s=>{
+
 const target=s.items.find(x=>x.id===it.id);
-if(!target)throw new Error("商品が削除されています");
+
+if(!target){
+throw new Error("商品が見つかりません");
+}
 
 Object.assign(target,{
 name:name.trim().slice(0,100),
@@ -688,292 +1256,481 @@ price:Number(price),
 spec:spec.slice(0,200),
 memo:memo.slice(0,300)
 });
+
 });
+
 };
 
 const del=node("button","削除");
 del.dataset.edit="";
+
 del.onclick=()=>{
+
 if(confirm("この候補を削除しますか？")){
+
 mutate(s=>{
 s.items=s.items.filter(x=>x.id!==it.id);
 });
+
 }
+
 };
 
 actions.append(edit,del);
 li.append(actions);
 ul.append(li);
+
 });
 
-$("itemTotal").textContent="候補商品の合計："+yen(itemSum());
+$("itemTotal").textContent=
+"候補商品の合計："+yen(itemSum());
+
 }
 
 function renderComments(){
+
 const list=$("commentList");
+
 list.replaceChildren();
 
 if(!state.comments.length){
-list.append(node("p","まだコメントはありません。","hint"));
+
+list.append(
+node("p","まだメモはありません。","hint")
+);
+
 }
 
 [...state.comments].reverse().forEach(c=>{
+
 const box=node("div",undefined,"comment");
 
 box.append(
-node("b",String(c.name||"名無し")),
-node("div",new Date(c.time).toLocaleString("ja-JP"),"hint"),
-node("p",String(c.text||""),"comment-body")
+node(
+"div",
+new Date(c.time).toLocaleString("ja-JP"),
+"hint"
+),
+node(
+"p",
+String(c.text||""),
+"comment-body"
+)
 );
+
+const actions=node("div",undefined,"actions");
+
+const edit=node("button","編集");
+edit.dataset.edit="";
+
+edit.onclick=()=>{
+
+const text=prompt("メモを編集",c.text);
+
+if(text===null||!text.trim())return;
+
+mutate(s=>{
+
+const target=s.comments.find(x=>x.id===c.id);
+
+if(target){
+target.text=text.trim().slice(0,500);
+}
+
+});
+
+};
 
 const del=node("button","削除");
 del.dataset.edit="";
 
 del.onclick=()=>{
-if(confirm("このコメントを削除しますか？")){
+
+if(confirm("このメモを削除しますか？")){
+
 mutate(s=>{
 s.comments=s.comments.filter(x=>x.id!==c.id);
 });
+
 }
+
 };
 
-box.append(del);
+actions.append(edit,del);
+box.append(actions);
 list.append(box);
+
 });
+
 }
 
 function updateBudget(){
+
 const a=$("budgetLimit").value;
 const b=$("plannedCost").value;
 
 $("budgetResult").textContent=
 a!==""&&b!==""?
+
 (Number(b)<=Number(a)?
-"予算内：残り "+yen(Number(a)-Number(b)):
-"予算オーバー："+yen(Number(b)-Number(a))):
-"差額：—";
+
+"残り "+yen(Number(a)-Number(b)):
+
+"予算オーバー："+yen(Number(b)-Number(a)))
+
+:"差額：—";
+
 }
 
 function connect(id){
-roomRef=doc(db,"rooms",id);
-$("createArea").hidden=true;
-$("shareArea").hidden=false;
-$("shareUrl").value=makeUrl(id);
-status("共有データを読み込み中...");
 
-onSnapshot(roomRef,{includeMetadataChanges:true},snap=>{
+roomRef=doc(db,"rooms",id);
+
+$("createArea").hidden=true;
+
+status("読み込み中...");
+
+onSnapshot(
+roomRef,
+{includeMetadataChanges:true},
+snap=>{
+
 if(!snap.exists()){
+
 ready=false;
-status("共有スペースが見つかりません","error");
+status("買い物メモが見つかりません","error");
 updateControls();
+
 return;
+
 }
 
 state=normalize(snap.data());
+
 ready=!snap.metadata.fromCache;
+
 render();
 
 if(busy||snap.metadata.hasPendingWrites){
+
 status("保存中...");
+
 }else if(snap.metadata.fromCache){
+
 status("オフライン・再接続待ち");
+
 }else{
-status("接続済み・リアルタイム共有中","online");
+
+status("保存済み","online");
+
 }
-},error=>{
+
+},
+error=>{
+
 ready=false;
-status("接続エラー："+error.code,"error");
+
+status("接続できませんでした","error");
+
 updateControls();
 console.error(error);
+
 });
+
 }
 
 $("createRoom").onclick=async()=>{
+
 $("createRoom").disabled=true;
-status("共有スペースを作成中...");
+
+status("作成中...");
 
 try{
+
 const id=randomId();
 const ref=doc(db,"rooms",id);
 
 const oldItems=loadLocal("pcmemo_items",[]);
 
 const initial=normalize({
+
 checks:loadLocal("pcmemo_checks",{}),
+
 purchased:loadLocal("pcmemo_purchased",[]),
-items:Array.isArray(oldItems)?oldItems.map(it=>({
+
+items:Array.isArray(oldItems)?
+oldItems.map(it=>({
+
 id:randomId(16),
 name:String(it.name||"").slice(0,100),
 price:Number(it.price)||0,
 spec:String(it.spec||"").slice(0,200),
 memo:String(it.memo||"").slice(0,300)
+
 })):[],
+
 budgetLimit:loadLocal("pcmemo_budgetLimit",""),
+
 plannedCost:loadLocal("pcmemo_plannedCost",""),
+
 comments:[]
+
 });
 
 await runTransaction(db,async tx=>{
+
 const snap=await tx.get(ref);
-if(snap.exists())throw new Error("IDが重複しました");
+
+if(snap.exists()){
+throw new Error("IDが重複しました");
+}
+
 tx.set(ref,{
 ...initial,
 updatedAt:serverTimestamp()
 });
+
 });
 
 history.replaceState(null,"",makeUrl(id));
+
 localSet("pcmemo_room",id);
+
 connect(id);
 
 }catch(e){
+
 console.error(e);
+
 status("作成できませんでした","error");
-alert("Firestoreのルールや通信状況を確認してください");
+
+alert("通信状況を確認してください");
+
 $("createRoom").disabled=false;
-}
-};
 
-$("copyLink").onclick=async()=>{
-try{
-await navigator.clipboard.writeText($("shareUrl").value);
-alert("共有リンクをコピーしました！");
-}catch{
-$("shareUrl").select();
-alert("URLを長押ししてコピーしてね");
 }
-};
 
-$("shareLink").onclick=async()=>{
-if(navigator.share){
-try{
-await navigator.share({
-title:"ゲーミングPCの買い物メモ",
-url:$("shareUrl").value
-});
-}catch(e){
-if(e.name!=="AbortError")$("copyLink").click();
-}
-}else{
-$("copyLink").click();
-}
 };
 
 $("resetChecks").onclick=()=>{
-if(confirm("全員のチェックをリセットしますか？")){
-mutate(s=>{s.checks={}});
+
+if(confirm("チェックをリセットしますか？")){
+
+mutate(s=>{
+s.checks={};
+});
+
 }
+
 };
 
 $("addItem").onclick=async()=>{
+
 const name=$("itemName").value.trim();
 const price=$("itemPrice").value;
 
-if(!name){alert("商品名を入力してね");return}
+if(!name){
+
+alert("商品名を入力してください");
+
+return;
+
+}
+
 if(price!==""&&!validMoney(price)){
-alert("価格を確認してね");return
+
+alert("価格を確認してください");
+
+return;
+
 }
 
 const item={
+
 id:randomId(16),
+
 name:name.slice(0,100),
+
 price:Number(price)||0,
+
 spec:$("itemSpec").value.slice(0,200),
+
 memo:$("itemMemo").value.slice(0,300)
+
 };
 
 const ok=await mutate(s=>{
+
 if(s.items.length>=4){
+
 throw new Error("候補商品は4件までです");
+
 }
+
 s.items.push(item);
+
 });
 
 if(ok){
-["itemName","itemPrice","itemSpec","itemMemo"].forEach(id=>{
+
+[
+"itemName",
+"itemPrice",
+"itemSpec",
+"itemMemo"
+].forEach(id=>{
+
 $(id).value="";
+
 });
+
 }
+
 };
 
-["budgetLimit","plannedCost"].forEach(id=>{
+[
+"budgetLimit",
+"plannedCost"
+].forEach(id=>{
+
 $(id).addEventListener("input",()=>{
+
 budgetDirty=true;
+
 updateBudget();
+
 });
+
 });
 
 $("saveBudget").onclick=async()=>{
+
 const a=$("budgetLimit").value;
 const b=$("plannedCost").value;
 
-if((a!==""&&!validMoney(a))||(b!==""&&!validMoney(b))){
-alert("金額を確認してね");
+if(
+(a!==""&&!validMoney(a))||
+(b!==""&&!validMoney(b))
+){
+
+alert("金額を確認してください");
+
 return;
+
 }
 
 const ok=await mutate(s=>{
+
 s.budgetLimit=a;
 s.plannedCost=b;
+
 });
 
 if(ok){
+
 budgetDirty=false;
 render();
+
 }
+
 };
 
 $("useTotal").onclick=()=>{
+
 $("plannedCost").value=itemSum();
+
 budgetDirty=true;
+
 updateBudget();
-};
 
-$("nickname").value=localGet("pcmemo_nickname")||"";
-
-$("nickname").oninput=()=>{
-localSet("pcmemo_nickname",$("nickname").value);
 };
 
 $("postComment").onclick=async()=>{
+
 const text=$("commentInput").value.trim();
-if(!text){alert("コメントを入力してね");return}
+
+if(!text){
+
+alert("メモを入力してください");
+
+return;
+
+}
 
 const comment={
+
 id:randomId(16),
-name:$("nickname").value.trim().slice(0,30)||"名無し",
+
+name:"メモ",
+
 text:text.slice(0,500),
+
 time:Date.now()
+
 };
 
 const ok=await mutate(s=>{
-s.comments=[...s.comments,comment].slice(-100);
+
+s.comments=[
+...s.comments,
+comment
+].slice(-100);
+
 });
 
-if(ok)$("commentInput").value="";
+if(ok){
+
+$("commentInput").value="";
+
+}
+
 };
 
 $("search").oninput=e=>{
+
 const q=e.target.value.toLowerCase().trim();
+
+let count=0;
+
 document.querySelectorAll(".device-card").forEach(card=>{
+
 card.hidden=!!q&&!card.dataset.search.includes(q);
+
+if(!card.hidden)count++;
+
 });
+
+$("searchResult").textContent=
+count+"件のデバイス";
+
 };
 
 renderDevices();
 render();
 
 const params=new URLSearchParams(location.search);
-let roomId=params.get("room")||localGet("pcmemo_room");
+
+let roomId=
+params.get("room")||
+localGet("pcmemo_room");
 
 if(roomId&&/^[a-f0-9]{64}$/.test(roomId)){
+
 history.replaceState(null,"",makeUrl(roomId));
+
 localSet("pcmemo_room",roomId);
+
 connect(roomId);
+
 }else{
+
 $("createArea").hidden=false;
-status("共有スペースを作成してください");
+
+status("買い物メモを作成してください");
+
 }
+
 </script>
+
 </body>
 </html>
