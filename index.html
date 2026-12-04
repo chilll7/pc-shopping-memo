@@ -1,0 +1,111 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f3ef">
+<title>ゲーミングPCまわりの買い物メモ</title>
+<style>
+:root{--bg:#f4f3ef;--paper:#fff;--ink:#292929;--muted:#777;--line:#e5e1d9;--accent:#47564a;--soft:#f5f3ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.65}
+header{max-width:850px;margin:auto;padding:27px 17px 17px}h1{font-size:25px;line-height:1.35;margin:0 0 8px}h2{font-size:19px;margin:0 0 12px}h3{font-size:19px;margin:0}p{margin:7px 0}.muted,.eyebrow,small{color:var(--muted)}.eyebrow{font-size:10px;letter-spacing:.12em;margin:0 0 3px}
+main{max-width:850px;margin:auto;padding:0 13px 45px}.panel,.device-card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:13px}
+.pc-spec{font-size:13px;color:#666}.target{font-size:13px;color:var(--accent);font-weight:650;background:#f3f5f1;border-radius:8px;padding:8px 10px;margin:12px 0}
+.tools{display:grid;gap:9px}input[type=text],input[type=number],select{width:100%;padding:11px 12px;border:1px solid #d8d5ce;border-radius:9px;background:white;font:inherit;font-size:14px;color:var(--ink)}
+button{font:inherit;cursor:pointer;border:1px solid #c9c6be;background:#fff;border-radius:9px;padding:9px 12px;color:var(--ink)}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:active{transform:scale(.99)}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px;position:sticky;top:0;background:var(--bg);z-index:3}.tabs a{white-space:nowrap;text-decoration:none;color:#333;background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:30px;font-size:13px}
+.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:430px;font-size:13px}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--line)}thead th{background:#faf9f6;color:#555}tbody th{white-space:nowrap}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.done-toggle{font-size:12px;flex-shrink:0}.done-toggle.done{background:#e9eee8;border-color:#aeb9ad;color:#314333}
+details{margin-top:12px}summary{cursor:pointer;font-size:14px;font-weight:650}.explain{padding-left:20px;font-size:13px;color:#555}.explain li{margin:7px 0}
+.check-row{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.check-row:last-child{border:0}.check-row input{width:19px;height:19px;accent-color:var(--accent);margin-top:3px}.check-row span{display:grid;gap:2px}.check-row small{font-size:12px}
+.progress{height:8px;background:#eceae4;border-radius:20px;overflow:hidden;margin:8px 0}.progress>div{height:100%;width:0;background:var(--accent);transition:width .2s}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.compare-grid label,.budget-grid label{font-size:12px;color:#666;display:grid;gap:4px}.compare-list{padding:0;list-style:none}.compare-list li{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.compare-list button{float:right;padding:4px 8px;font-size:11px}
+.budget-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.total{font-size:23px;font-weight:750;margin-top:8px}.hint{font-size:12px;color:#777}.empty{font-size:13px;color:#888;padding:10px 0}
+.notice{background:var(--soft);border-left:3px solid #b7b1a5;border-radius:5px;padding:10px 12px;font-size:13px;margin-top:12px}
+footer{text-align:center;color:#888;font-size:12px;padding:15px}
+@media(min-width:650px){header{padding-top:40px}main{padding-left:20px;padding-right:20px}.panel,.device-card{padding:21px}.tools{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><p class="eyebrow">MY PC SETUP NOTE</p><h1>ゲーミングPCまわりの<br>買い物メモ</h1>
+<p class="muted">店でスペックを見比べる用。気になるものを記録しておける自分用ページ。</p>
+<p class="pc-spec">PC本体：Ryzen 7 9700X / RTX 5070 / メモリ32GB</p></header>
+<main>
+<nav class="tabs"><a href="#tools">便利機能</a><a href="#checklist">チェック</a><a href="#compare">商品比較</a><a href="#budget">予算</a><a href="#devices">性能目安</a></nav>
+<section class="panel" id="tools"><h2>デバイスを探す</h2><input id="search" type="text" placeholder="例：Hz、DPI、無線、モニター"></section>
+<section class="panel" id="checklist"><h2>店頭チェックリスト</h2><p class="hint">確認した項目にチェック。状態はこの端末のブラウザに保存されるよ。</p><div class="progress"><div id="progressBar"></div></div><p class="hint" id="progressText">0 / 8 完了</p><label class="check-row"><input type="checkbox" data-check="モニター"><span><b>モニター</b><small>サイズ・解像度・Hz・応答速度の測定方式・端子ごとの最大Hz・VRR</small></span></label><label class="check-row"><input type="checkbox" data-check="マウス"><span><b>マウス</b><small>重さ・握りやすさ・接続方式・ポーリングレート・ボタン配置</small></span></label><label class="check-row"><input type="checkbox" data-check="キーボード"><span><b>キーボード</b><small>サイズ・キー方式・Rapid Trigger・配列・打鍵感</small></span></label><label class="check-row"><input type="checkbox" data-check="ヘッドセット"><span><b>ヘッドセット</b><small>重さ・側圧・接続方式・マイク・バッテリー</small></span></label><label class="check-row"><input type="checkbox" data-check="マウスパッド"><span><b>マウスパッド</b><small>サイズ・素材・滑りやすさ・厚さ</small></span></label><label class="check-row"><input type="checkbox" data-check="スピーカー"><span><b>スピーカー</b><small>実際の音・接続端子・電源・音量調整</small></span></label><label class="check-row"><input type="checkbox" data-check="モニターアーム"><span><b>モニターアーム</b><small>本体重量・VESA・耐荷重・机に取り付け可能か</small></span></label><label class="check-row"><input type="checkbox" data-check="USBハブ"><span><b>USBハブ</b><small>ポート数・5/10Gbps・電源方式・必要な端子</small></span></label><button id="resetChecks" type="button">チェックをリセット</button></section>
+<section class="panel" id="compare"><h2>候補商品を比較メモ</h2><p class="hint">店で見つけた商品の名前・価格・スペックを記録。最大4件を並べて見比べられるよ。</p>
+<div class="tools"><label class="hint">商品名<input id="itemName" type="text" placeholder="例：27インチ WQHDモニター"></label><label class="hint">価格（円）<input id="itemPrice" type="number" min="0" placeholder="例：39800"></label>
+<label class="hint">主なスペック<input id="itemSpec" type="text" placeholder="例：WQHD / 180Hz / IPS"></label><label class="hint">メモ<input id="itemMemo" type="text" placeholder="例：発色が好み、保証3年"></label></div>
+<p><button class="primary" id="addItem" type="button">候補に追加</button></p><ul class="compare-list" id="compareList"><li class="empty">まだ候補は登録されていません。</li></ul></section>
+<section class="panel" id="budget"><h2>予算メモ</h2><div class="budget-grid"><label>予算（円）<input id="budgetLimit" type="number" min="0" placeholder="例：50000"></label><label>今回の購入予定額（円）<input id="plannedCost" type="number" min="0" placeholder="例：39800"></label></div><p class="total" id="budgetResult">差額：—</p><p class="hint">入力した予算はこの端末のブラウザに保存されるよ。</p></section>
+<section id="devices"><h2 style="margin:4px 3px 12px">デバイス別の性能目安</h2>
+    <article class="device-card" data-search="モニター 27インチ / wqhd / 180hzを中心に hz：1秒間に画面を書き換える回数。高いほど動きが滑らか。 ms：画素の色が切り替わる速さ。小さいほど残像を抑えやすいが、メーカーごとに測定方法が違う。 解像度：画面の細かさ。フルhd＝1920×1080、wqhd＝2560×1440、4k＝3840×2160。高解像度ほどpcへの負荷も上がる。 vrr：pcの描画に画面更新を合わせ、ズレやカクつきを抑えやすくする機能。">
+      <div class="card-top"><div><p class="eyebrow">DEVICE 01</p><h3>モニター</h3></div><button class="done-toggle" data-device="モニター" type="button">購入済みにする</button></div>
+      <p class="target">27インチ / WQHD / 180Hzを中心に</p>
+      <div class="table-scroll"><table><thead><tr><th>見るところ</th><th>まずはこの辺</th><th>上位を狙うなら</th></tr></thead><tbody><tr><th>サイズ・解像度</th><td>27インチ / WQHD</td><td>27インチ / 4K</td></tr><tr><th>リフレッシュレート</th><td>180Hz</td><td>240Hz以上</td></tr><tr><th>応答速度</th><td>1msクラス</td><td>0.5msクラス（測定方法も確認）</td></tr><tr><th>パネル</th><td>IPS系</td><td>OLEDなども候補</td></tr></tbody></table></div>
+      <details><summary>用語・選び方の説明</summary><ul class="explain"><li>Hz：1秒間に画面を書き換える回数。高いほど動きが滑らか。</li><li>ms：画素の色が切り替わる速さ。小さいほど残像を抑えやすいが、メーカーごとに測定方法が違う。</li><li>解像度：画面の細かさ。フルHD＝1920×1080、WQHD＝2560×1440、4K＝3840×2160。高解像度ほどPCへの負荷も上がる。</li><li>VRR：PCの描画に画面更新を合わせ、ズレやカクつきを抑えやすくする機能。</li></ul></details>
+    </article>
+    <article class="device-card" data-search="マウス 60〜70g・1,000hzあたりを基準に 重量：本体の重さ。軽いと振りやすい傾向があるけど、軽すぎると落ち着かない人もいる。 dpi：マウスを動かしたときのカーソル移動量の設定。数字が大きいほど高性能というわけではない。 ポーリングレート：マウスがpcへ位置情報を送る回数。1,000hzなら理論上1秒に1,000回。 2.4ghz無線：専用usbレシーバーで接続する方式。ゲームではbluetoothより低遅延な製品が多い。">
+      <div class="card-top"><div><p class="eyebrow">DEVICE 02</p><h3>マウス</h3></div><button class="done-toggle" data-device="マウス" type="button">購入済みにする</button></div>
+      <p class="target">60〜70g・1,000Hzあたりを基準に</p>
+      <div class="table-scroll"><table><thead><tr><th>見るところ</th><th>まずはこの辺</th><th>上位を狙うなら</th></tr></thead><tbody><tr><th>重さ</th><td>60〜70g</td><td>40〜55g</td></tr><tr><th>接続</th><td>2.4GHz無線 / 有線</td><td>低遅延ワイヤレス</td></tr><tr><th>ポーリングレート</th><td>1,000Hz</td><td>4,000〜8,000Hz</td></tr><tr><th>DPI</th><td>調整できれば十分</td><td>最大値は重視しすぎない</td></tr></tbody></table></div>
+      <details><summary>用語・選び方の説明</summary><ul class="explain"><li>重量：本体の重さ。軽いと振りやすい傾向があるけど、軽すぎると落ち着かない人もいる。</li><li>DPI：マウスを動かしたときのカーソル移動量の設定。数字が大きいほど高性能というわけではない。</li><li>ポーリングレート：マウスがPCへ位置情報を送る回数。1,000Hzなら理論上1秒に1,000回。</li><li>2.4GHz無線：専用USBレシーバーで接続する方式。ゲームではBluetoothより低遅延な製品が多い。</li></ul></details>
+    </article>
+    <article class="device-card" data-search="キーボード 75% / tkl・メカニカルを基準に メカニカル：キーごとに独立したスイッチがあるタイプ。押し心地や音に種類がある。 磁気式：磁石の位置を読み取ってキーの押し込み量を検出するタイプ。 rapid trigger：キーを戻し始めたところで入力を解除し、再度押すと入力する機能。 tkl：テンキーなし。75%や60%はさらにコンパクト。nキーロールオーバーは複数キー同時押しを認識しやすくする機能。">
+      <div class="card-top"><div><p class="eyebrow">DEVICE 03</p><h3>キーボード</h3></div><button class="done-toggle" data-device="キーボード" type="button">購入済みにする</button></div>
+      <p class="target">75% / TKL・メカニカルを基準に</p>
+      <div class="table-scroll"><table><thead><tr><th>見るところ</th><th>まずはこの辺</th><th>上位を狙うなら</th></tr></thead><tbody><tr><th>方式</th><td>メカニカル</td><td>磁気式</td></tr><tr><th>サイズ</th><td>75% / TKL</td><td>60〜75%</td></tr><tr><th>接続</th><td>USB有線</td><td>有線・無線対応</td></tr><tr><th>機能</th><td>Nキーロールオーバー</td><td>Rapid Trigger対応</td></tr></tbody></table></div>
+      <details><summary>用語・選び方の説明</summary><ul class="explain"><li>メカニカル：キーごとに独立したスイッチがあるタイプ。押し心地や音に種類がある。</li><li>磁気式：磁石の位置を読み取ってキーの押し込み量を検出するタイプ。</li><li>Rapid Trigger：キーを戻し始めたところで入力を解除し、再度押すと入力する機能。</li><li>TKL：テンキーなし。75%や60%はさらにコンパクト。Nキーロールオーバーは複数キー同時押しを認識しやすくする機能。</li></ul></details>
+    </article>
+    <article class="device-card" data-search="ヘッドセット 300g以下・有線または2.4ghz無線を基準に 定位：音が前後左右のどこから聞こえるか分かりやすいこと。 ステレオ：左右2つの音声。仮想7.1chは立体的に聞こえるようにする処理で、数字だけで良し悪しは決まらない。 店頭では側圧、耳の収まり、メガネとの相性、マイク音質を試す。">
+      <div class="card-top"><div><p class="eyebrow">DEVICE 04</p><h3>ヘッドセット</h3></div><button class="done-toggle" data-device="ヘッドセット" type="button">購入済みにする</button></div>
+      <p class="target">300g以下・有線または2.4GHz無線を基準に</p>
+      <div class="table-scroll"><table><thead><tr><th>見るところ</th><th>まずはこの辺</th><th>上位を狙うなら</th></tr></thead><tbody><tr><th>接続</th><td>有線 / 2.4GHz無線</td><td>低遅延ワイヤレス</td></tr><tr><th>重さ</th><td>300g以下</td><td>250g前後</td></tr><tr><th>バッテリー</th><td>40時間以上</td><td>60時間以上</td></tr><tr><th>マイク</th><td>ノイズ低減</td><td>着脱式・高品質</td></tr></tbody></table></div>
+      <details><summary>用語・選び方の説明</summary><ul class="explain"><li>定位：音が前後左右のどこから聞こえるか分かりやすいこと。</li><li>ステレオ：左右2つの音声。仮想7.1chは立体的に聞こえるようにする処理で、数字だけで良し悪しは決まらない。</li><li>店頭では側圧、耳の収まり、メガネとの相性、マイク音質を試す。</li></ul></details>
+    </article>
+    <article class="device-card" data-search="マウスパッド 900×400mm前後・布製を基準に コントロール系：マウスを止めやすいタイプ。スピード系：滑り出しが軽いタイプ。 マウスを大きく動かすなら横幅を広めに。布製は初めて選ぶときにも扱いやすい。">
+      <div class="card-top"><div><p class="eyebrow">DEVICE 05</p><h3>マウスパッド</h3></div><button class="done-toggle" data-device="マウスパッド" type="button">購入済みにする</button></div>
+      <p class="target">900×400mm前後・布製を基準に</p>
+      <div class="table-scroll"><table><thead><tr><th>見るところ</th><th>まずはこの辺</th><th>上位を狙うなら</th></tr></thead><tbody><tr><th>サイズ</th><td>900×400mm前後</td><td>1,000×500mm前後</td></tr><tr><th>厚さ</th><td>3〜4mm</td><td>4〜5mm</td></tr><tr><th>素材</th><td>布製</td><td>ガラス・特殊素材</td></tr><tr><th>滑り</th><td>コントロール系</td><td>スピード系</td></tr></tbody></table></div>
+      <details><summary>用語・選び方の説明</summary><ul class="explain"><li>コントロール系：マウスを止めやすいタイプ。スピード系：滑り出しが軽いタイプ。</li><li>マウスを大きく動かすなら横幅を広めに。布製は初めて選ぶときにも扱いやすい。</li></ul></details>
+    </article>
+    <article class="device-card" data-search="スピーカー 10〜20w程度・2.0chを基準に w（ワット）：出力の目安。ただしw数が大きいだけで音質が良いとは限らない。 2.0ch：左右2台。2.1ch：左右スピーカーに低音用サブウーファーを追加した構成。">
+      <div class="card-top"><div><p class="eyebrow">DEVICE 06</p><h3>スピーカー</h3></div><button class="done-toggle" data-device="スピーカー" type="button">購入済みにする</button></div>
+      <p class="target">10〜20W程度・2.0chを基準に</p>
+      <div class="table-scroll"><table><thead><tr><th>見るところ</th><th>まずはこの辺</th><th>上位を狙うなら</th></tr></thead><tbody><tr><th>出力</th><td>10〜20W程度</td><td>30W以上</td></tr><tr><th>構成</th><td>2.0ch</td><td>2.1ch</td></tr><tr><th>接続</th><td>USB / 3.5mm</td><td>Bluetoothも対応</td></tr></tbody></table></div>
+      <details><summary>用語・選び方の説明</summary><ul class="explain"><li>W（ワット）：出力の目安。ただしW数が大きいだけで音質が良いとは限らない。</li><li>2.0ch：左右2台。2.1ch：左右スピーカーに低音用サブウーファーを追加した構成。</li></ul></details>
+    </article>
+    <article class="device-card" data-search="モニターアーム モニター重量・vesa・机の厚さを確認 vesa：モニター背面の取付穴の間隔を定めた規格。耐荷重：アームが支えられる重さ。 モニターの重量、机の厚さ、クランプを付ける場所もチェック。">
+      <div class="card-top"><div><p class="eyebrow">DEVICE 07</p><h3>モニターアーム</h3></div><button class="done-toggle" data-device="モニターアーム" type="button">購入済みにする</button></div>
+      <p class="target">モニター重量・VESA・机の厚さを確認</p>
+      <div class="table-scroll"><table><thead><tr><th>見るところ</th><th>まずはこの辺</th><th>上位を狙うなら</th></tr></thead><tbody><tr><th>対応サイズ</th><td>27インチ対応か</td><td>インチだけで決めない</td></tr><tr><th>耐荷重</th><td>モニター本体の重量</td><td>範囲内か確認</td></tr><tr><th>VESA</th><td>75×75 / 100×100</td><td>背面の穴を確認</td></tr><tr><th>方式</th><td>ガススプリング式</td><td>机の厚さも確認</td></tr></tbody></table></div>
+      <details><summary>用語・選び方の説明</summary><ul class="explain"><li>VESA：モニター背面の取付穴の間隔を定めた規格。耐荷重：アームが支えられる重さ。</li><li>モニターの重量、机の厚さ、クランプを付ける場所もチェック。</li></ul></details>
+    </article>
+    <article class="device-card" data-search="usbハブ 4〜7ポート・5gbpsをひとつの目安に gbps：データ転送速度の単位。5gbpsや10gbpsは規格上の理論値。 バスパワー：pcのusb端子から電力をもらう方式。セルフパワー：別の電源を使う方式。">
+      <div class="card-top"><div><p class="eyebrow">DEVICE 08</p><h3>USBハブ</h3></div><button class="done-toggle" data-device="USBハブ" type="button">購入済みにする</button></div>
+      <p class="target">4〜7ポート・5Gbpsをひとつの目安に</p>
+      <div class="table-scroll"><table><thead><tr><th>見るところ</th><th>まずはこの辺</th><th>上位を狙うなら</th></tr></thead><tbody><tr><th>転送速度</th><td>5Gbps</td><td>10Gbps</td></tr><tr><th>ポート数</th><td>4〜7ポート</td><td>必要数に合わせる</td></tr><tr><th>電源</th><td>用途に合わせる</td><td>セルフパワー式</td></tr></tbody></table></div>
+      <details><summary>用語・選び方の説明</summary><ul class="explain"><li>Gbps：データ転送速度の単位。5Gbpsや10Gbpsは規格上の理論値。</li><li>バスパワー：PCのUSB端子から電力をもらう方式。セルフパワー：別の電源を使う方式。</li></ul></details>
+    </article></section>
+<section class="panel"><h2>買う順番の目安</h2><p>まずはモニター。その次にマウス・マウスパッド、キーボード、ヘッドセット。アームやスピーカー、USBハブは必要になってからでもOK。</p><div class="notice">数値は店頭で比べるための目安。必須条件ではないよ。モニターはPC側の端子・ケーブル・解像度によって出せる最大Hzが変わるので確認。</div></section>
+</main><footer>自分用メモ｜入力内容はこのブラウザ内に保存</footer>
+<script>
+const $=id=>document.getElementById(id);
+const load=(key, fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+const checks=load('pcmemo_checks',{});
+document.querySelectorAll('[data-check]').forEach(el=>{el.checked=!!checks[el.dataset.check];el.addEventListener('change',()=>{checks[el.dataset.check]=el.checked;save('pcmemo_checks',checks);updateProgress()})});
+function updateProgress(){const all=[...document.querySelectorAll('[data-check]')];const n=all.filter(x=>x.checked).length;$('progressBar').style.width=(n/all.length*100)+'%';$('progressText').textContent=`${n} / ${all.length} 完了`}
+updateProgress();
+$('resetChecks').onclick=()=>{document.querySelectorAll('[data-check]').forEach(x=>x.checked=false);Object.keys(checks).forEach(k=>delete checks[k]);save('pcmemo_checks',checks);updateProgress()};
+let items=load('pcmemo_items',[]);
+function renderItems(){const ul=$('compareList');ul.innerHTML='';if(!items.length){ul.innerHTML='<li class="empty">まだ候補は登録されていません。</li>';return}items.forEach((it,i)=>{const li=document.createElement('li');const title=document.createElement('b');title.textContent=it.name+'　'+Number(it.price||0).toLocaleString()+'円';const detail=document.createElement('div');detail.textContent=(it.spec||'')+(it.memo?' / '+it.memo:'');const del=document.createElement('button');del.textContent='削除';del.onclick=()=>{items.splice(i,1);save('pcmemo_items',items);renderItems()};li.append(title,del,detail);ul.append(li)})}
+renderItems();
+$('addItem').onclick=()=>{const name=$('itemName').value.trim();if(!name){alert('商品名を入力してね');return}if(items.length>=4){alert('比較メモは4件まで。不要な候補を削除してね');return}items.push({name,price:$('itemPrice').value,spec:$('itemSpec').value,memo:$('itemMemo').value});save('pcmemo_items',items);['itemName','itemPrice','itemSpec','itemMemo'].forEach(id=>$(id).value='');renderItems()};
+['budgetLimit','plannedCost'].forEach(id=>{$(id).value=load('pcmemo_'+id,'');$(id).addEventListener('input',()=>{save('pcmemo_'+id,$(id).value);updateBudget()})});
+function updateBudget(){const a=Number($('budgetLimit').value),b=Number($('plannedCost').value);$('budgetResult').textContent=($('budgetLimit').value&&$('plannedCost').value)?(b<=a?'予算内：残り '+(a-b).toLocaleString()+'円':'予算オーバー：'+(b-a).toLocaleString()+'円'):'差額：—'}
+updateBudget();
+$('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('.device-card').forEach(card=>{card.style.display=card.dataset.search.includes(q)||!q?'':'none'})});
+let purchased=load('pcmemo_purchased',[]);
+document.querySelectorAll('.done-toggle').forEach(btn=>{const name=btn.dataset.device;function paint(){const done=purchased.includes(name);btn.classList.toggle('done',done);btn.textContent=done?'購入済み ✓':'購入済みにする'}paint();btn.onclick=()=>{purchased=purchased.includes(name)?purchased.filter(x=>x!==name):[...purchased,name];save('pcmemo_purchased',purchased);paint()}});
+</script></body></html>
