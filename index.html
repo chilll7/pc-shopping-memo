@@ -4,14 +4,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f3ef">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4f3ef">
 <title>ゲーミングPCまわりの買い物メモ</title>
-
 <style>
 :root{
 --bg:#f4f3ef;
---paper:#fff;
 --ink:#292929;
 --muted:#777;
 --line:#e5e1d9;
@@ -20,277 +18,95 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-margin:0;
-background:var(--bg);
-color:var(--ink);
-font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif;
 line-height:1.65;
 }
-header{
-max-width:850px;
-margin:auto;
-padding:30px 18px 15px;
-}
-main{
-max-width:850px;
-margin:auto;
-padding:0 13px 45px;
-}
-h1{
-font-size:25px;
-line-height:1.4;
-margin:6px 0 10px;
-}
+header{max-width:850px;margin:auto;padding:30px 18px 15px}
+main{max-width:850px;margin:auto;padding:0 13px 45px}
+h1{font-size:25px;line-height:1.4;margin:6px 0 10px}
 h2{font-size:19px;margin:0 0 12px}
 h3{font-size:19px;margin:0}
 p{margin:7px 0}
-small,.muted,.hint{
-color:var(--muted);
-font-size:12px;
-}
-.eyebrow{
-font-size:10px;
-letter-spacing:.13em;
-color:#777;
-margin:0;
-}
+small,.hint,.muted{color:var(--muted);font-size:12px}
+.eyebrow{font-size:10px;letter-spacing:.13em;color:#777}
 .panel,.device-card{
-background:white;
-border:1px solid var(--line);
-border-radius:15px;
-padding:16px;
-margin-bottom:13px;
+background:white;border:1px solid var(--line);
+border-radius:15px;padding:16px;margin-bottom:13px;
 scroll-margin-top:75px;
 }
 .target{
-font-size:13px;
-color:var(--accent);
-font-weight:650;
-background:#f3f5f1;
-border-radius:8px;
-padding:9px 11px;
-margin:12px 0;
+font-size:13px;color:var(--accent);font-weight:650;
+background:#f3f5f1;border-radius:8px;padding:9px 11px;
 }
-input[type=text],
-input[type=number],
-textarea,select{
-width:100%;
-padding:11px 12px;
-border:1px solid #d8d5ce;
-border-radius:9px;
-background:white;
-font:inherit;
-font-size:16px;
-color:var(--ink);
+input[type=text],input[type=number],textarea{
+width:100%;padding:11px 12px;border:1px solid #d8d5ce;
+border-radius:9px;background:white;font:inherit;font-size:16px;
 }
-textarea{
-min-height:85px;
-resize:vertical;
-}
+textarea{min-height:85px;resize:vertical}
 button{
-font:inherit;
-cursor:pointer;
-border:1px solid #c9c6be;
-background:white;
-border-radius:9px;
-padding:9px 12px;
-color:var(--ink);
+font:inherit;cursor:pointer;border:1px solid #c9c6be;
+background:white;border-radius:9px;padding:9px 12px;
+color:var(--ink);touch-action:manipulation;
 }
-button.primary{
-background:var(--accent);
-color:white;
-border-color:var(--accent);
-}
+button.primary{background:var(--accent);color:white;border-color:var(--accent)}
 button:disabled{opacity:.45}
 .tools{display:grid;gap:9px}
 .tabs{
-display:flex;
-gap:7px;
-overflow-x:auto;
-padding:8px 0 12px;
-position:sticky;
-top:0;
-background:var(--bg);
-z-index:3;
+display:flex;gap:7px;overflow-x:auto;padding:8px 0 12px;
+position:sticky;top:0;background:var(--bg);z-index:3;
 scrollbar-width:none;
 }
-.tabs::-webkit-scrollbar{display:none}
 .tabs a{
-white-space:nowrap;
-text-decoration:none;
-color:#333;
-background:white;
-border:1px solid var(--line);
-padding:7px 11px;
-border-radius:30px;
-font-size:13px;
+white-space:nowrap;text-decoration:none;color:#333;
+background:white;border:1px solid var(--line);
+padding:7px 11px;border-radius:30px;font-size:13px;
 }
 .table-scroll{overflow-x:auto}
-table{
-width:100%;
-border-collapse:collapse;
-min-width:420px;
-font-size:13px;
-}
-th,td{
-text-align:left;
-vertical-align:top;
-padding:9px 7px;
-border-bottom:1px solid var(--line);
-}
-thead th{
-background:#faf9f6;
-color:#555;
-}
+table{width:100%;border-collapse:collapse;min-width:420px;font-size:13px}
+th,td{text-align:left;vertical-align:top;padding:9px 7px;border-bottom:1px solid var(--line)}
+thead th{background:#faf9f6;color:#555}
 tbody th{white-space:nowrap}
-.card-top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:8px;
-}
-.done-toggle{
-font-size:12px;
-flex-shrink:0;
-}
-.done-toggle.done{
-background:#e9eee8;
-border-color:#aeb9ad;
-color:#314333;
-}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.done-toggle{font-size:12px;flex-shrink:0}
+.done-toggle.done{background:#e9eee8;border-color:#aeb9ad;color:#314333}
 details{margin-top:12px}
-summary{
-cursor:pointer;
-font-size:14px;
-font-weight:650;
-}
-.explain{
-padding-left:20px;
-font-size:13px;
-color:#555;
-}
+summary{cursor:pointer;font-size:14px;font-weight:650}
+.explain{padding-left:20px;font-size:13px;color:#555}
 .explain li{margin:8px 0}
 .check-row{
-display:flex;
-gap:11px;
-align-items:flex-start;
-padding:12px 0;
-border-bottom:1px solid var(--line);
+display:flex;gap:13px;align-items:center;
+padding:14px 5px;border-bottom:1px solid var(--line);
+cursor:pointer;touch-action:manipulation;
+-webkit-tap-highlight-color:transparent;
 }
 .check-row input{
-width:19px;
-height:19px;
-accent-color:var(--accent);
-margin-top:3px;
+width:23px;height:23px;flex-shrink:0;
+accent-color:var(--accent);margin:0;
 }
-.check-row span{
-display:grid;
-gap:2px;
-}
-.progress{
-height:8px;
-background:#eceae4;
-border-radius:20px;
-overflow:hidden;
-margin:8px 0;
-}
-.progress>div{
-height:100%;
-width:0;
-background:var(--accent);
-transition:width .2s;
-}
-.compare-list{
-padding:0;
-list-style:none;
-}
-.compare-list li{
-padding:12px 0;
-border-bottom:1px solid var(--line);
-font-size:13px;
-overflow-wrap:anywhere;
-}
-.budget-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:9px;
-}
-.budget-grid label{
-font-size:12px;
-color:#666;
-}
-.total{
-font-size:23px;
-font-weight:750;
-}
-.notice{
-background:#f5f3ee;
-border-left:3px solid #b7b1a5;
-border-radius:5px;
-padding:10px 12px;
-font-size:12px;
-margin-top:12px;
-}
-.actions{
-display:flex;
-flex-wrap:wrap;
-gap:8px;
-margin-top:10px;
-}
-.comment{
-padding:12px;
-background:#f7f6f2;
-border-radius:9px;
-margin:8px 0;
-overflow-wrap:anywhere;
-}
-.comment-body{
-white-space:pre-wrap;
-font-size:14px;
-}
-.price{
-font-weight:bold;
-color:var(--accent);
-}
-.status{
-display:flex;
-align-items:center;
-gap:7px;
-font-size:12px;
-color:#777;
-margin:12px 0;
-}
-.dot{
-width:8px;
-height:8px;
-border-radius:50%;
-background:#aaa;
-}
+.check-row span{display:grid;gap:2px}
+.check-row.checked{background:#f1f5ef;border-radius:7px}
+.progress{height:8px;background:#eceae4;border-radius:20px;overflow:hidden;margin:8px 0}
+.progress>div{height:100%;width:0;background:var(--accent);transition:width .12s}
+.compare-list{padding:0;list-style:none}
+.compare-list li{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
+.budget-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.budget-grid label{font-size:12px;color:#666}
+.total{font-size:23px;font-weight:750}
+.notice{background:#f5f3ee;border-left:3px solid #b7b1a5;border-radius:5px;padding:10px 12px;font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.comment{padding:12px;background:#f7f6f2;border-radius:9px;margin:8px 0;overflow-wrap:anywhere}
+.comment-body{white-space:pre-wrap;font-size:14px}
+.price{font-weight:bold;color:var(--accent)}
+.status{display:flex;align-items:center;gap:7px;font-size:12px;color:#777;margin:12px 0}
+.dot{width:8px;height:8px;border-radius:50%;background:#aaa}
 .dot.online{background:#51815b}
 .dot.error{background:#b74c40}
-.overview{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px;
-}
-.overview-box{
-background:#fff;
-border:1px solid var(--line);
-border-radius:12px;
-padding:13px;
-}
-.overview-value{
-font-size:23px;
-font-weight:700;
-color:var(--accent);
-}
-footer{
-text-align:center;
-color:#888;
-font-size:11px;
-padding:15px;
-letter-spacing:.1em;
-}
+.dot.saving{background:#c9a04b}
+.overview{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.overview-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}
+.overview-value{font-size:23px;font-weight:700;color:var(--accent)}
+footer{text-align:center;color:#888;font-size:11px;padding:15px;letter-spacing:.1em}
 [hidden]{display:none!important}
 @media(min-width:650px){
 header{padding-top:40px}
@@ -300,21 +116,13 @@ main{padding-left:20px;padding-right:20px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
 <p class="eyebrow">MY PC SETUP NOTE</p>
-
 <h1>ゲーミングPCまわりの<br>買い物メモ</h1>
-
-<p class="muted">
-気になる商品やスペックをまとめておくためのメモ。
-</p>
-
-<p class="hint">
-Ryzen 7 9700X / RTX 5070 / メモリ32GB
-</p>
+<p class="muted">気になる商品やスペックをまとめておくためのメモ。</p>
+<p class="hint">Ryzen 7 9700X / RTX 5070 / メモリ32GB</p>
 
 <div class="status">
 <span class="dot" id="statusDot"></span>
@@ -322,9 +130,7 @@ Ryzen 7 9700X / RTX 5070 / メモリ32GB
 </div>
 
 <div id="createArea" hidden>
-<button class="primary" id="createRoom">
-買い物メモを作成する
-</button>
+<button class="primary" id="createRoom">買い物メモを作成する</button>
 </div>
 
 <div class="overview">
@@ -332,7 +138,6 @@ Ryzen 7 9700X / RTX 5070 / メモリ32GB
 <small>購入済みデバイス</small>
 <div class="overview-value" id="purchasedCount">0 / 8</div>
 </div>
-
 <div class="overview-box">
 <small>候補商品の合計</small>
 <div class="overview-value" id="overviewTotal">0円</div>
@@ -351,183 +156,106 @@ Ryzen 7 9700X / RTX 5070 / メモリ32GB
 </nav>
 
 <section class="panel" id="checklist">
-
 <p class="eyebrow">CHECKLIST</p>
 <h2>店頭チェックリスト</h2>
-
-<p class="hint">
-購入前に確認しておきたい項目。
-</p>
-
-<div class="progress">
-<div id="progressBar"></div>
-</div>
-
+<p class="hint">購入前に確認しておきたい項目。</p>
+<div class="progress"><div id="progressBar"></div></div>
 <p class="hint" id="progressText">0 / 8 完了</p>
-
 <div id="checkRows"></div>
-
 <div class="actions">
-<button id="resetChecks" data-edit disabled>
-チェックをリセット
-</button>
+<button id="resetChecks" data-edit disabled>チェックをリセット</button>
 </div>
-
 </section>
 
 <section class="panel" id="compare">
-
 <p class="eyebrow">COMPARE</p>
 <h2>候補商品の比較メモ</h2>
-
-<p class="hint">
-気になる商品を最大4件まで登録できます。
-</p>
+<p class="hint">気になる商品を最大4件まで登録できます。</p>
 
 <div class="tools">
-
 <label class="hint">商品名
-<input id="itemName" type="text" maxlength="100"
-placeholder="例：27インチ WQHDモニター">
+<input id="itemName" type="text" maxlength="100" placeholder="例：27インチ WQHDモニター">
 </label>
-
 <label class="hint">価格（円）
-<input id="itemPrice" type="number"
-min="0" max="10000000" placeholder="39800">
+<input id="itemPrice" type="number" min="0" max="10000000" placeholder="39800">
 </label>
-
 <label class="hint">主なスペック
-<input id="itemSpec" type="text" maxlength="200"
-placeholder="WQHD / 180Hz / IPS">
+<input id="itemSpec" type="text" maxlength="200" placeholder="WQHD / 180Hz / IPS">
 </label>
-
 <label class="hint">メモ
-<input id="itemMemo" type="text" maxlength="300"
-placeholder="発色が好み、保証3年">
+<input id="itemMemo" type="text" maxlength="300" placeholder="発色が好み、保証3年">
 </label>
-
 </div>
 
-<p>
-<button class="primary" id="addItem" data-edit disabled>
-候補に追加
-</button>
-</p>
-
+<p><button class="primary" id="addItem" data-edit disabled>候補に追加</button></p>
 <ul class="compare-list" id="compareList"></ul>
-
-<p class="hint" id="itemTotal">
-候補商品の合計：0円
-</p>
-
+<p class="hint" id="itemTotal">候補商品の合計：0円</p>
 </section>
 
 <section class="panel" id="budget">
-
 <p class="eyebrow">BUDGET</p>
 <h2>予算メモ</h2>
-
 <div class="budget-grid">
-
 <label>予算（円）
-<input id="budgetLimit" type="number"
-min="0" max="10000000" placeholder="50000">
+<input id="budgetLimit" type="number" min="0" max="10000000" placeholder="50000">
 </label>
-
 <label>購入予定額（円）
-<input id="plannedCost" type="number"
-min="0" max="10000000" placeholder="39800">
+<input id="plannedCost" type="number" min="0" max="10000000" placeholder="39800">
 </label>
-
 </div>
-
 <p class="total" id="budgetResult">差額：—</p>
-
 <div class="actions">
-<button class="primary" id="saveBudget" data-edit disabled>
-予算を保存
-</button>
-
-<button id="useTotal" data-edit disabled>
-候補商品の合計を反映
-</button>
+<button class="primary" id="saveBudget" data-edit disabled>予算を保存</button>
+<button id="useTotal" data-edit disabled>候補商品の合計を反映</button>
 </div>
-
 </section>
 
 <section class="panel" id="comments">
-
 <p class="eyebrow">FREE NOTE</p>
 <h2>自由メモ</h2>
-
-<p class="hint">
-気になったことや、あとで確認したいことなど。
-</p>
-
-<textarea id="commentInput" maxlength="500"
-placeholder="自由にメモを書く"></textarea>
-
-<p>
-<button class="primary" id="postComment" data-edit disabled>
-メモを保存
-</button>
-</p>
-
+<p class="hint">気になったことや、あとで確認したいことなど。</p>
+<textarea id="commentInput" maxlength="500" placeholder="自由にメモを書く"></textarea>
+<p><button class="primary" id="postComment" data-edit disabled>メモを保存</button></p>
 <div id="commentList"></div>
-
 </section>
 
 <section id="devices">
-
 <p class="eyebrow">DEVICE GUIDE</p>
 <h2>デバイス別の性能目安</h2>
-
 <section class="panel">
-<input id="search" type="text"
-placeholder="例：Hz、DPI、無線、モニター">
+<input id="search" type="text" placeholder="例：Hz、DPI、無線、モニター">
 <p class="hint" id="searchResult">8件のデバイス</p>
 </section>
-
 <div id="deviceCards"></div>
-
 </section>
 
 <section class="panel">
-
 <p class="eyebrow">SHOPPING GUIDE</p>
 <h2>買う順番の目安</h2>
-
 <p>① モニター</p>
 <p>② マウス・マウスパッド</p>
 <p>③ キーボード</p>
 <p>④ ヘッドセット</p>
 <p>⑤ その他の周辺機器</p>
-
 <div class="notice">
 記載している数値は商品を比較するための目安。
 すべてを満たす必要はないので、価格や使いやすさも含めて選ぶこと。
 </div>
-
 </section>
 
 </main>
-
 <footer>MY PC SETUP NOTE</footer>
 
 <script type="module">
 
-import {
-initializeApp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
-getFirestore,
-doc,
-collection,
-onSnapshot,
-runTransaction,
-serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+getFirestore,doc,collection,onSnapshot,
+runTransaction,serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig={
 apiKey:"AIzaSyDM8ttDzsuXNML1T0tRBUjFn9vu6vtco",
@@ -721,48 +449,42 @@ function actor(){
 return "利用者 ["+browserId+"]";
 }
 
-const defaults=()=>({
-checks:{},
-purchased:[],
-items:[],
-budgetLimit:"",
-plannedCost:"",
-comments:[]
-});
-
-function normalize(raw){
-const d=raw||{};
-
+function defaults(){
 return {
-checks:d.checks&&typeof d.checks==="object"
-&&!Array.isArray(d.checks)?d.checks:{},
-
-purchased:Array.isArray(d.purchased)?
-d.purchased.filter(x=>typeof x==="string"):[],
-
-items:Array.isArray(d.items)?
-d.items.filter(x=>x&&typeof x==="object").slice(0,4):[],
-
-budgetLimit:String(d.budgetLimit??""),
-plannedCost:String(d.plannedCost??""),
-
-comments:Array.isArray(d.comments)?
-d.comments.filter(x=>x&&typeof x==="object").slice(-100):[]
+checks:{},purchased:[],items:[],
+budgetLimit:"",plannedCost:"",comments:[]
 };
 }
 
+function normalize(raw){
+const d=raw||{};
+return {
+checks:d.checks&&typeof d.checks==="object"
+&&!Array.isArray(d.checks)?d.checks:{},
+purchased:Array.isArray(d.purchased)?d.purchased:[],
+items:Array.isArray(d.items)?d.items.slice(0,4):[],
+budgetLimit:String(d.budgetLimit??""),
+plannedCost:String(d.plannedCost??""),
+comments:Array.isArray(d.comments)?d.comments.slice(-100):[]
+};
+}
+
+const clone=x=>JSON.parse(JSON.stringify(x));
+
 let state=defaults();
+let serverState=defaults();
 let roomRef=null;
 let ready=false;
-let busy=false;
+let saving=false;
 let budgetDirty=false;
+let saveError=false;
+let queue=[];
+let processing=false;
 
 function node(tag,text,cls){
 const el=document.createElement(tag);
-
 if(text!==undefined)el.textContent=text;
 if(cls)el.className=cls;
-
 return el;
 }
 
@@ -771,9 +493,21 @@ $("syncStatus").textContent=text;
 $("statusDot").className="dot "+type;
 }
 
+function updateStatus(){
+if(saveError){
+status("保存できなかった操作があります","error");
+}else if(processing||queue.length){
+status("保存中...","saving");
+}else if(ready){
+status("保存済み","online");
+}else{
+status("読み込み中...");
+}
+}
+
 function updateControls(){
 document.querySelectorAll("[data-edit]").forEach(el=>{
-el.disabled=!ready||busy;
+el.disabled=!ready;
 });
 }
 
@@ -787,9 +521,7 @@ return v!==""&&Number.isFinite(Number(v))
 }
 
 function itemSum(){
-return state.items.reduce(
-(sum,it)=>sum+(Number(it.price)||0),0
-);
+return state.items.reduce((s,it)=>s+(Number(it.price)||0),0);
 }
 
 function makeUrl(id){
@@ -801,159 +533,143 @@ return url.href;
 }
 
 function historyChanges(before,after){
-
 const logs=[];
 
 function add(category,action,a,b){
 if(JSON.stringify(a)===JSON.stringify(b))return;
-
-logs.push({
-category,
-action,
-before:a??null,
-after:b??null
-});
+logs.push({category,action,before:a??null,after:b??null});
 }
 
 devices.forEach(d=>{
-
 const name=d.name;
 
-add(
-"チェックリスト",
-name+"の確認状況を変更",
+add("チェックリスト",name+"の確認状況を変更",
 before.checks[name]?"確認済み":"未確認",
-after.checks[name]?"確認済み":"未確認"
-);
+after.checks[name]?"確認済み":"未確認");
 
-add(
-"購入状況",
-name+"の購入状況を変更",
+add("購入状況",name+"の購入状況を変更",
 before.purchased.includes(name)?"購入済み":"未購入",
-after.purchased.includes(name)?"購入済み":"未購入"
-);
-
+after.purchased.includes(name)?"購入済み":"未購入");
 });
 
-add(
-"予算",
-"予算を変更",
+add("予算","予算を変更",
 before.budgetLimit===""?"未設定":yen(before.budgetLimit),
-after.budgetLimit===""?"未設定":yen(after.budgetLimit)
-);
+after.budgetLimit===""?"未設定":yen(after.budgetLimit));
 
-add(
-"予算",
-"購入予定額を変更",
+add("予算","購入予定額を変更",
 before.plannedCost===""?"未設定":yen(before.plannedCost),
-after.plannedCost===""?"未設定":yen(after.plannedCost)
-);
+after.plannedCost===""?"未設定":yen(after.plannedCost));
 
 function itemText(it){
 if(!it)return "なし";
-
-return [
-it.name,
-yen(it.price),
-it.spec||"",
-it.memo||""
-].filter(Boolean).join("\n");
+return [it.name,yen(it.price),it.spec||"",it.memo||""]
+.filter(Boolean).join("\n");
 }
 
 before.items.forEach(it=>{
-
 const next=after.items.find(x=>x.id===it.id);
-
 if(!next){
-
-add(
-"商品比較",
-"候補商品を削除",
-itemText(it),
-"なし"
-);
-
+add("商品比較","候補商品を削除",itemText(it),"なし");
 }else{
-
-add(
-"商品比較",
-"候補商品を編集",
-itemText(it),
-itemText(next)
-);
-
+add("商品比較","候補商品を編集",itemText(it),itemText(next));
 }
 });
 
 after.items.forEach(it=>{
-
 if(!before.items.some(x=>x.id===it.id)){
-
-add(
-"商品比較",
-"候補商品を追加",
-"なし",
-itemText(it)
-);
-
+add("商品比較","候補商品を追加","なし",itemText(it));
 }
 });
 
 before.comments.forEach(c=>{
-
 const next=after.comments.find(x=>x.id===c.id);
-
 if(!next){
-
-add(
-"コメント",
-"自由メモを削除・整理",
-c.text,
-"なし"
-);
-
+add("コメント","自由メモを削除・整理",c.text,"なし");
 }else{
-
-add(
-"コメント",
-"自由メモを編集",
-c.text,
-next.text
-);
-
+add("コメント","自由メモを編集",c.text,next.text);
 }
 });
 
 after.comments.forEach(c=>{
-
 if(!before.comments.some(x=>x.id===c.id)){
-
-add(
-"コメント",
-"自由メモを追加",
-"なし",
-c.text
-);
-
+add("コメント","自由メモを追加","なし",c.text);
 }
 });
 
 return logs;
 }
 
-async function mutate(change){
+/* 画面表示を即時更新する */
 
-if(!roomRef||!ready||busy)return false;
+function rebuildState(){
+state=clone(serverState);
 
-busy=true;
-updateControls();
-status("保存中...");
+for(const job of queue){
+try{
+const next=clone(state);
+job.change(next);
+state=next;
+}catch(e){
+console.warn(e);
+}
+}
+}
 
-const who=actor();
+/* 保存待ちの操作を順番に処理する */
+
+function mutate(change,section="all"){
+if(!roomRef||!ready)return Promise.resolve(false);
+
+const preview=clone(state);
+
+try{
+change(preview);
+}catch(e){
+alert(e.message);
+return Promise.resolve(false);
+}
+
+saveError=false;
+
+return new Promise(resolve=>{
+
+queue.push({
+change,
+resolve,
+section,
+actor:actor()
+});
+
+state=preview;
+
+if(section==="checks"){
+renderChecks();
+}else if(section==="purchase"){
+renderPurchases();
+}else{
+render();
+}
+
+updateStatus();
+processQueue();
+
+});
+}
+
+async function processQueue(){
+
+if(processing||!queue.length)return;
+
+processing=true;
+updateStatus();
+
+while(queue.length){
+
+const job=queue[0];
 
 try{
 
-await runTransaction(db,async tx=>{
+const result=await runTransaction(db,async tx=>{
 
 const snap=await tx.get(roomRef);
 
@@ -962,52 +678,112 @@ throw new Error("買い物メモが見つかりません");
 }
 
 const before=normalize(snap.data());
-const next=JSON.parse(JSON.stringify(before));
+const next=clone(before);
 
-change(next);
+job.change(next);
 
 const logs=historyChanges(before,next);
 
-if(!logs.length)return;
+if(logs.length){
 
 tx.set(roomRef,{
 ...next,
 updatedAt:serverTimestamp()
 });
 
-logs.forEach(log=>{
+for(const log of logs){
 
 const ref=doc(collection(roomRef,"history"));
 
 tx.set(ref,{
 ...log,
-actor:who,
+actor:job.actor,
 createdAt:serverTimestamp()
 });
 
-});
+}
+
+}
+
+return next;
 
 });
 
-status("保存済み","online");
+serverState=normalize(result);
 
-return true;
+queue.shift();
+job.resolve(true);
 
 }catch(e){
 
 console.error(e);
-status("保存できませんでした","error");
 
-alert(e.message||"通信状況を確認してください");
+queue.shift();
+saveError=true;
+job.resolve(false);
 
-return false;
+alert("保存できませんでした。通信状況を確認して、もう一度操作してください。\n"+e.message);
 
-}finally{
+}
 
-busy=false;
+rebuildState();
 render();
 
 }
+
+processing=false;
+updateStatus();
+
+}
+
+/* チェックリストだけを軽量更新する */
+
+function renderChecks(){
+
+const checks=[
+...document.querySelectorAll("[data-check]")
+];
+
+let n=0;
+
+checks.forEach(el=>{
+
+const checked=!!state.checks[el.dataset.check];
+
+el.checked=checked;
+
+el.closest(".check-row")
+.classList.toggle("checked",checked);
+
+if(checked)n++;
+
+});
+
+$("progressBar").style.width=
+(n/(checks.length||1)*100)+"%";
+
+$("progressText").textContent=
+n+" / "+checks.length+" 完了";
+
+}
+
+function renderPurchases(){
+
+document.querySelectorAll("[data-device]").forEach(btn=>{
+
+const done=state.purchased.includes(btn.dataset.device);
+
+btn.classList.toggle("done",done);
+
+btn.textContent=done?
+"購入済み ✓":"購入済みにする";
+
+});
+
+$("purchasedCount").textContent=
+devices.filter(d=>state.purchased.includes(d.name)).length
++" / "+devices.length;
+
 }
 
 function renderDevices(){
@@ -1028,7 +804,7 @@ const value=check.checked;
 
 mutate(s=>{
 s.checks[d.name]=value;
-});
+},"checks");
 
 };
 
@@ -1050,53 +826,40 @@ const top=node("div",undefined,"card-top");
 const heading=node("div");
 
 heading.append(
-node(
-"p",
-"DEVICE "+String(i+1).padStart(2,"0"),
-"eyebrow"
-),
+node("p","DEVICE "+String(i+1).padStart(2,"0"),"eyebrow"),
 node("h3",d.name)
 );
 
-const btn=node(
-"button",
-"購入済みにする",
-"done-toggle"
-);
+const btn=node("button","購入済みにする","done-toggle");
 
 btn.dataset.device=d.name;
 btn.dataset.edit="";
 btn.disabled=true;
 
-btn.onclick=()=>mutate(s=>{
+btn.onclick=()=>{
 
-s.purchased=s.purchased.includes(d.name)?
-s.purchased.filter(x=>x!==d.name):
-[...s.purchased,d.name];
+const value=!state.purchased.includes(d.name);
 
-});
+mutate(s=>{
+
+s.purchased=s.purchased.filter(x=>x!==d.name);
+
+if(value)s.purchased.push(d.name);
+
+},"purchase");
+
+};
 
 top.append(heading,btn);
-
-card.append(
-top,
-node("p",d.target,"target")
-);
+card.append(top,node("p",d.target,"target"));
 
 const wrap=node("div",undefined,"table-scroll");
 const table=node("table");
 const thead=node("thead");
 const tr=node("tr");
 
-[
-"見るところ",
-"まずはこの辺",
-"上位を狙うなら"
-].forEach(t=>{
-
-tr.append(node("th",t));
-
-});
+["見るところ","まずはこの辺","上位を狙うなら"]
+.forEach(t=>tr.append(node("th",t)));
 
 thead.append(tr);
 table.append(thead);
@@ -1104,15 +867,9 @@ table.append(thead);
 const tbody=node("tbody");
 
 d.rows.forEach(r=>{
-
 const row=node("tr");
-
-r.forEach((v,j)=>{
-row.append(node(j===0?"th":"td",v));
-});
-
+r.forEach((v,j)=>row.append(node(j===0?"th":"td",v)));
 tbody.append(row);
-
 });
 
 table.append(tbody);
@@ -1120,16 +877,10 @@ wrap.append(table);
 card.append(wrap);
 
 const details=node("details");
-
-details.append(
-node("summary","用語・選び方の説明")
-);
+details.append(node("summary","用語・選び方の説明"));
 
 const ul=node("ul",undefined,"explain");
-
-d.terms.forEach(t=>{
-ul.append(node("li",t));
-});
+d.terms.forEach(t=>ul.append(node("li",t)));
 
 details.append(ul);
 card.append(details);
@@ -1137,52 +888,21 @@ card.append(details);
 $("deviceCards").append(card);
 
 });
+
 }
 
 function render(){
 
-const checks=[
-...document.querySelectorAll("[data-check]")
-];
-
-checks.forEach(el=>{
-el.checked=!!state.checks[el.dataset.check];
-});
-
-const n=checks.filter(el=>el.checked).length;
-
-$("progressBar").style.width=
-(n/(checks.length||1)*100)+"%";
-
-$("progressText").textContent=
-n+" / "+checks.length+" 完了";
-
-document.querySelectorAll("[data-device]").forEach(btn=>{
-
-const done=state.purchased.includes(btn.dataset.device);
-
-btn.classList.toggle("done",done);
-
-btn.textContent=done?
-"購入済み ✓":
-"購入済みにする";
-
-});
-
-$("purchasedCount").textContent=
-devices.filter(d=>state.purchased.includes(d.name)).length
-+" / "+devices.length;
-
-$("overviewTotal").textContent=yen(itemSum());
-
+renderChecks();
+renderPurchases();
 renderItems();
 renderComments();
 
-if(!budgetDirty){
+$("overviewTotal").textContent=yen(itemSum());
 
+if(!budgetDirty){
 $("budgetLimit").value=state.budgetLimit;
 $("plannedCost").value=state.plannedCost;
-
 }
 
 updateBudget();
@@ -1196,11 +916,7 @@ const ul=$("compareList");
 ul.replaceChildren();
 
 if(!state.items.length){
-
-ul.append(
-node("li","まだ候補は登録されていません。","hint")
-);
-
+ul.append(node("li","まだ候補は登録されていません。","hint"));
 }
 
 state.items.forEach(it=>{
@@ -1222,11 +938,9 @@ edit.dataset.edit="";
 edit.onclick=()=>{
 
 const name=prompt("商品名",it.name);
-
 if(name===null||!name.trim())return;
 
 const price=prompt("価格（円）",it.price);
-
 if(price===null)return;
 
 if(!validMoney(price)){
@@ -1235,20 +949,16 @@ return;
 }
 
 const spec=prompt("スペック",it.spec||"");
-
 if(spec===null)return;
 
 const memo=prompt("メモ",it.memo||"");
-
 if(memo===null)return;
 
 mutate(s=>{
 
 const target=s.items.find(x=>x.id===it.id);
 
-if(!target){
-throw new Error("商品が見つかりません");
-}
+if(!target)throw new Error("商品が見つかりません");
 
 Object.assign(target,{
 name:name.trim().slice(0,100),
@@ -1282,23 +992,17 @@ ul.append(li);
 
 });
 
-$("itemTotal").textContent=
-"候補商品の合計："+yen(itemSum());
+$("itemTotal").textContent="候補商品の合計："+yen(itemSum());
 
 }
 
 function renderComments(){
 
 const list=$("commentList");
-
 list.replaceChildren();
 
 if(!state.comments.length){
-
-list.append(
-node("p","まだメモはありません。","hint")
-);
-
+list.append(node("p","まだメモはありません。","hint"));
 }
 
 [...state.comments].reverse().forEach(c=>{
@@ -1306,16 +1010,8 @@ node("p","まだメモはありません。","hint")
 const box=node("div",undefined,"comment");
 
 box.append(
-node(
-"div",
-new Date(c.time).toLocaleString("ja-JP"),
-"hint"
-),
-node(
-"p",
-String(c.text||""),
-"comment-body"
-)
+node("div",new Date(c.time).toLocaleString("ja-JP"),"hint"),
+node("p",String(c.text||""),"comment-body")
 );
 
 const actions=node("div",undefined,"actions");
@@ -1333,9 +1029,9 @@ mutate(s=>{
 
 const target=s.comments.find(x=>x.id===c.id);
 
-if(target){
+if(!target)throw new Error("メモが見つかりません");
+
 target.text=text.trim().slice(0,500);
-}
 
 });
 
@@ -1373,9 +1069,7 @@ $("budgetResult").textContent=
 a!==""&&b!==""?
 
 (Number(b)<=Number(a)?
-
 "残り "+yen(Number(a)-Number(b)):
-
 "予算オーバー："+yen(Number(b)-Number(a)))
 
 :"差額：—";
@@ -1385,7 +1079,6 @@ a!==""&&b!==""?
 function connect(id){
 
 roomRef=doc(db,"rooms",id);
-
 $("createArea").hidden=true;
 
 status("読み込み中...");
@@ -1400,38 +1093,43 @@ if(!snap.exists()){
 ready=false;
 status("買い物メモが見つかりません","error");
 updateControls();
+return;
+
+}
+
+if(snap.metadata.hasPendingWrites)return;
+
+if(snap.metadata.fromCache){
+
+if(!ready){
+status("オフライン・再接続待ち");
+}
 
 return;
 
 }
 
-state=normalize(snap.data());
+ready=true;
 
-ready=!snap.metadata.fromCache;
+if(!processing&&!queue.length){
 
+serverState=normalize(snap.data());
+rebuildState();
 render();
-
-if(busy||snap.metadata.hasPendingWrites){
-
-status("保存中...");
-
-}else if(snap.metadata.fromCache){
-
-status("オフライン・再接続待ち");
 
 }else{
 
-status("保存済み","online");
+updateControls();
 
 }
+
+updateStatus();
 
 },
 error=>{
 
 ready=false;
-
 status("接続できませんでした","error");
-
 updateControls();
 console.error(error);
 
@@ -1442,7 +1140,6 @@ console.error(error);
 $("createRoom").onclick=async()=>{
 
 $("createRoom").disabled=true;
-
 status("作成中...");
 
 try{
@@ -1455,24 +1152,19 @@ const oldItems=loadLocal("pcmemo_items",[]);
 const initial=normalize({
 
 checks:loadLocal("pcmemo_checks",{}),
-
 purchased:loadLocal("pcmemo_purchased",[]),
 
 items:Array.isArray(oldItems)?
 oldItems.map(it=>({
-
 id:randomId(16),
 name:String(it.name||"").slice(0,100),
 price:Number(it.price)||0,
 spec:String(it.spec||"").slice(0,200),
 memo:String(it.memo||"").slice(0,300)
-
 })):[],
 
 budgetLimit:loadLocal("pcmemo_budgetLimit",""),
-
 plannedCost:loadLocal("pcmemo_plannedCost",""),
-
 comments:[]
 
 });
@@ -1481,9 +1173,7 @@ await runTransaction(db,async tx=>{
 
 const snap=await tx.get(ref);
 
-if(snap.exists()){
-throw new Error("IDが重複しました");
-}
+if(snap.exists())throw new Error("IDが重複しました");
 
 tx.set(ref,{
 ...initial,
@@ -1493,19 +1183,14 @@ updatedAt:serverTimestamp()
 });
 
 history.replaceState(null,"",makeUrl(id));
-
 localSet("pcmemo_room",id);
-
 connect(id);
 
 }catch(e){
 
 console.error(e);
-
 status("作成できませんでした","error");
-
 alert("通信状況を確認してください");
-
 $("createRoom").disabled=false;
 
 }
@@ -1518,7 +1203,7 @@ if(confirm("チェックをリセットしますか？")){
 
 mutate(s=>{
 s.checks={};
-});
+},"checks");
 
 }
 
@@ -1530,73 +1215,57 @@ const name=$("itemName").value.trim();
 const price=$("itemPrice").value;
 
 if(!name){
-
 alert("商品名を入力してください");
-
 return;
-
 }
 
 if(price!==""&&!validMoney(price)){
-
 alert("価格を確認してください");
-
 return;
-
 }
 
 const item={
-
 id:randomId(16),
-
 name:name.slice(0,100),
-
 price:Number(price)||0,
-
 spec:$("itemSpec").value.slice(0,200),
-
 memo:$("itemMemo").value.slice(0,300)
-
 };
+
+if(state.items.length>=4){
+alert("候補商品は4件までです");
+return;
+}
+
+const button=$("addItem");
+
+if(button.dataset.pending)return;
+button.dataset.pending="1";
 
 const ok=await mutate(s=>{
 
 if(s.items.length>=4){
-
 throw new Error("候補商品は4件までです");
-
 }
 
 s.items.push(item);
 
 });
 
+delete button.dataset.pending;
+
 if(ok){
-
-[
-"itemName",
-"itemPrice",
-"itemSpec",
-"itemMemo"
-].forEach(id=>{
-
-$(id).value="";
-
-});
-
+["itemName","itemPrice","itemSpec","itemMemo"]
+.forEach(id=>$(id).value="");
 }
 
 };
 
-[
-"budgetLimit",
-"plannedCost"
-].forEach(id=>{
+["budgetLimit","plannedCost"].forEach(id=>{
 
 $(id).addEventListener("input",()=>{
 
 budgetDirty=true;
-
 updateBudget();
 
 });
@@ -1608,29 +1277,20 @@ $("saveBudget").onclick=async()=>{
 const a=$("budgetLimit").value;
 const b=$("plannedCost").value;
 
-if(
-(a!==""&&!validMoney(a))||
-(b!==""&&!validMoney(b))
-){
-
+if((a!==""&&!validMoney(a))||(b!==""&&!validMoney(b))){
 alert("金額を確認してください");
-
 return;
-
 }
 
 const ok=await mutate(s=>{
-
 s.budgetLimit=a;
 s.plannedCost=b;
-
 });
 
-if(ok){
-
+if(ok&&$("budgetLimit").value===a
+&&$("plannedCost").value===b){
 budgetDirty=false;
 render();
-
 }
 
 };
@@ -1638,9 +1298,7 @@ render();
 $("useTotal").onclick=()=>{
 
 $("plannedCost").value=itemSum();
-
 budgetDirty=true;
-
 updateBudget();
 
 };
@@ -1650,38 +1308,30 @@ $("postComment").onclick=async()=>{
 const text=$("commentInput").value.trim();
 
 if(!text){
-
 alert("メモを入力してください");
-
 return;
-
 }
 
+const button=$("postComment");
+
+if(button.dataset.pending)return;
+button.dataset.pending="1";
+
 const comment={
-
 id:randomId(16),
-
 name:"メモ",
-
 text:text.slice(0,500),
-
 time:Date.now()
-
 };
 
 const ok=await mutate(s=>{
-
-s.comments=[
-...s.comments,
-comment
-].slice(-100);
-
+s.comments=[...s.comments,comment].slice(-100);
 });
 
-if(ok){
+delete button.dataset.pending;
 
+if(ok&&$("commentInput").value.trim()===text){
 $("commentInput").value="";
-
 }
 
 };
@@ -1689,7 +1339,6 @@ $("commentInput").value="";
 $("search").oninput=e=>{
 
 const q=e.target.value.toLowerCase().trim();
-
 let count=0;
 
 document.querySelectorAll(".device-card").forEach(card=>{
@@ -1700,37 +1349,39 @@ if(!card.hidden)count++;
 
 });
 
-$("searchResult").textContent=
-count+"件のデバイス";
+$("searchResult").textContent=count+"件のデバイス";
 
 };
+
+window.addEventListener("beforeunload",e=>{
+
+if(processing||queue.length){
+e.preventDefault();
+e.returnValue="";
+}
+
+});
 
 renderDevices();
 render();
 
 const params=new URLSearchParams(location.search);
 
-let roomId=
-params.get("room")||
-localGet("pcmemo_room");
+let roomId=params.get("room")||localGet("pcmemo_room");
 
 if(roomId&&/^[a-f0-9]{64}$/.test(roomId)){
 
 history.replaceState(null,"",makeUrl(roomId));
-
 localSet("pcmemo_room",roomId);
-
 connect(roomId);
 
 }else{
 
 $("createArea").hidden=false;
-
 status("買い物メモを作成してください");
 
 }
 
 </script>
-
 </body>
 </html>
