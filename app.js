@@ -17,6 +17,9 @@ async function start() {
     file = "checklist.js";
     await import("./checklist.js?v=4");
 
+    file = "help.js";
+    await import("./help.js?v=5");
+
   } catch (error) {
 
     const root = document.getElementById("app");
