@@ -4,72 +4,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>買い物メモ 管理者ページ</title>
 <style>
+:root{
+--bg:#f4f3ef;
+--ink:#292929;
+--accent:#47564a;
+--line:#e5e1d9;
+}
 *{box-sizing:border-box}
 body{
-background:#f4f3ef;
-color:#292929;
+margin:0;
+padding:18px;
+background:var(--bg);
+color:var(--ink);
 font-family:-apple-system,BlinkMacSystemFont,sans-serif;
-margin:0;padding:20px;
+line-height:1.6;
 }
-main{max-width:650px;margin:auto}
+main{max-width:850px;margin:auto}
+h1{font-size:25px;margin:5px 0 15px}
+h2{font-size:18px;margin:0 0 12px}
+p{margin:6px 0}
+small,.muted{color:#777;font-size:12px}
 .panel{
 background:white;
-border:1px solid #e5e1d9;
+border:1px solid var(--line);
 border-radius:15px;
-padding:20px;
-margin-bottom:15px;
+padding:16px;
+margin-bottom:13px;
 }
-h1{font-size:24px}
 button{
-background:#47564a;
-color:white;
-border:0;
+font:inherit;
+background:white;
+border:1px solid #ccc;
 border-radius:9px;
-padding:12px 18px;
-font-size:16px;
-margin:5px 0;
+padding:10px 15px;
+cursor:pointer;
 }
-input{
+.primary{
+background:var(--accent);
+color:white;
+border-color:var(--accent);
+}
+input,select{
 width:100%;
-padding:12px;
+font:inherit;
+font-size:16px;
 border:1px solid #ddd;
 border-radius:8px;
-font-size:16px;
+padding:10px;
+background:white;
 }
-small{color:#777}
+.filters{display:grid;gap:10px}
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+.stat{
+background:#f5f4f0;
+padding:12px;
+border-radius:10px;
+}
+.number{font-size:25px;font-weight:bold}
+.entry{
+padding:15px 0;
+border-bottom:1px solid var(--line);
+overflow-wrap:anywhere;
+}
+.entry:last-child{border:0}
+.category{
+font-size:11px;
+color:var(--accent);
+font-weight:bold;
+}
+.before,.after{
+padding:10px;
+border-radius:8px;
+font-size:13px;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+}
+.before{background:#f5efed;color:#80554c}
+.after{background:#eef3ed;color:#47564a}
+.arrow{text-align:center;color:#888}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<p><small>PC SHOPPING MEMO / ADMIN</small></p>
+<p class="muted">PC SHOPPING MEMO / ADMIN</p>
 <h1>管理者ページ</h1>
 
 <section class="panel">
 <p id="status">認証状態を確認中...</p>
-<button id="login" disabled>
+<div class="actions">
+<button id="login" class="primary" disabled>
 Googleでログイン
 </button>
 <button id="logout" hidden>
 ログアウト
 </button>
+</div>
 </section>
 
-<section class="panel" id="account" hidden>
-<h2>アカウント情報</h2>
-<p id="name"></p>
-<p>ユーザーUID</p>
-<input id="uid" readonly>
-<button id="copy">UIDをコピー</button>
-<p><small>管理者の登録に使用します。</small></p>
+<div id="dashboard" hidden>
+
+<section class="panel">
+<h2>共有スペース</h2>
+<select id="roomSelect"></select>
+<p class="muted" id="connection"></p>
+</section>
+
+<section class="panel">
+<h2>更新状況</h2>
+<div class="stats">
+<div class="stat">
+<small>本日の更新（取得分）</small>
+<div class="number" id="todayCount">0</div>
+</div>
+<div class="stat">
+<small>取得した履歴</small>
+<div class="number" id="totalCount">0</div>
+</div>
+</div>
+<p class="muted" id="lastUpdate">最終更新：—</p>
+</section>
+
+<section class="panel">
+<h2>更新履歴の絞り込み</h2>
+<div class="filters">
+<input id="search" type="text"
+placeholder="商品名・変更内容など">
+<select id="category">
+<option value="">すべての項目</option>
+<option value="チェックリスト">チェックリスト</option>
+<option value="購入状況">購入状況</option>
+<option value="商品比較">商品比較</option>
+<option value="予算">予算</option>
+<option value="コメント">コメント</option>
+</select>
+<input id="dateFilter" type="date">
+<button id="clearFilter">絞り込みを解除</button>
+</div>
 </section>
 
 <section class="panel">
 <h2>更新履歴</h2>
-<p>管理者のアクセス権限設定後に利用できます。</p>
+<p class="muted">最新200件をリアルタイムで表示</p>
+<div id="historyList"></div>
 </section>
+
+<p class="muted">
+このページは管理者専用です。
+更新履歴を閲覧しても利用者に通知は送信されません。
+</p>
+
+</div>
 </main>
 
 <script type="module">
@@ -85,67 +178,268 @@ onAuthStateChanged,
 signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-const firebaseConfig = {
-apiKey: "AIzaSyDM8ttDzsuXNML1T0qTtRBUjFn9vu6vtco",
-authDomain: "pc-shopping-memo.firebaseapp.com",
-projectId: "pc-shopping-memo",
-storageBucket: "pc-shopping-memo.firebasestorage.app",
-messagingSenderId: "1083185514325",
-appId: "1:1083185514325:web:7c00585da0982d1d3051dc"
+import {
+getFirestore,
+collection,
+onSnapshot,
+query,
+orderBy,
+limit
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyDM8ttDzsuXNML1T0qTtRBUjFn9vu6vtco",
+authDomain:"pc-shopping-memo.firebaseapp.com",
+projectId:"pc-shopping-memo",
+storageBucket:"pc-shopping-memo.firebasestorage.app",
+messagingSenderId:"1083185514325",
+appId:"1:1083185514325:web:7c00585da0982d1d3051dc"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
+const ADMIN_UID="5LgJcZER17YrkHIp3sgbbChy82s2";
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const provider=new GoogleAuthProvider();
 
 provider.setCustomParameters({
 prompt:"select_account"
 });
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-$("login").onclick = async () => {
+let history=[];
+let stopHistory=null;
+let stopRooms=null;
+
+function node(tag,text,cls){
+const el=document.createElement(tag);
+if(text!==undefined)el.textContent=text;
+if(cls)el.className=cls;
+return el;
+}
+
+function formatValue(value){
+if(value===undefined||value===null||value===""){
+return "なし";
+}
+if(typeof value==="boolean"){
+return value?"はい":"いいえ";
+}
+if(typeof value==="object"){
+return JSON.stringify(value,null,2);
+}
+return String(value);
+}
+
+function getDate(value){
+return value?.toDate?.()||null;
+}
+
+function dateKey(date){
+if(!date)return "";
+return date.getFullYear()+"-"+
+String(date.getMonth()+1).padStart(2,"0")+"-"+
+String(date.getDate()).padStart(2,"0");
+}
+
+function formatDate(date){
+return date?
+date.toLocaleString("ja-JP"):
+"日時不明";
+}
+
+function render(){
+const list=$("historyList");
+list.replaceChildren();
+
+const today=dateKey(new Date());
+
+$("todayCount").textContent=history.filter(
+h=>dateKey(getDate(h.createdAt))===today
+).length;
+
+$("totalCount").textContent=history.length;
+
+$("lastUpdate").textContent="最終更新："+
+(history.length?
+formatDate(getDate(history[0].createdAt)):"—");
+
+const search=$("search").value.toLowerCase().trim();
+const category=$("category").value;
+const date=$("dateFilter").value;
+
+const filtered=history.filter(h=>{
+if(category&&h.category!==category)return false;
+if(date&&dateKey(getDate(h.createdAt))!==date)return false;
+const content=JSON.stringify(h).toLowerCase();
+return !search||content.includes(search);
+});
+
+if(!filtered.length){
+list.append(node("p","該当する更新履歴はありません。","muted"));
+return;
+}
+
+filtered.forEach(h=>{
+const entry=node("article",undefined,"entry");
+
+entry.append(node("div",
+String(h.category||"その他"),"category"));
+
+entry.append(node("strong",
+String(h.action||"データを更新")));
+
+entry.append(node("p",
+formatDate(getDate(h.createdAt))+
+" / "+String(h.actor||"利用者不明"),"muted"));
+
+if(h.before!==undefined||h.after!==undefined){
+entry.append(node("div","変更前","muted"));
+entry.append(node("div",
+formatValue(h.before),"before"));
+
+entry.append(node("div","↓","arrow"));
+
+entry.append(node("div","変更後","muted"));
+entry.append(node("div",
+formatValue(h.after),"after"));
+}
+
+list.append(entry);
+});
+}
+
+function connectHistory(roomId){
+if(stopHistory)stopHistory();
+stopHistory=null;
+history=[];
+render();
+
+if(!roomId)return;
+
+$("connection").textContent="履歴を取得中...";
+
+const q=query(
+collection(db,"rooms",roomId,"history"),
+orderBy("createdAt","desc"),
+limit(200)
+);
+
+stopHistory=onSnapshot(q,snap=>{
+history=snap.docs.map(d=>({
+id:d.id,
+...d.data()
+}));
+$("connection").textContent="履歴を取得しました";
+render();
+},error=>{
+history=[];
+render();
+$("connection").textContent=
+"履歴の取得エラー："+error.code;
+});
+}
+
+function connectRooms(){
+if(stopRooms)stopRooms();
+
+stopRooms=onSnapshot(
+collection(db,"rooms"),
+snap=>{
+const select=$("roomSelect");
+const previous=select.value;
+select.replaceChildren();
+
+if(snap.empty){
+select.append(node("option","共有スペースなし"));
+history=[];
+render();
+return;
+}
+
+snap.docs.forEach(d=>{
+const option=node("option",
+"共有スペース "+d.id.slice(0,10));
+option.value=d.id;
+select.append(option);
+});
+
+if(snap.docs.some(d=>d.id===previous)){
+select.value=previous;
+}else{
+try{
+const saved=localStorage.getItem("pcmemo_room");
+if(snap.docs.some(d=>d.id===saved)){
+select.value=saved;
+}
+}catch{}
+}
+
+connectHistory(select.value);
+},error=>{
+$("connection").textContent=
+"共有スペース取得エラー："+error.code;
+});
+}
+
+$("roomSelect").onchange=()=>{
+connectHistory($("roomSelect").value);
+};
+
+$("login").onclick=async()=>{
 try{
 await signInWithPopup(auth,provider);
 }catch(e){
-$("status").textContent =
+$("status").textContent=
 "ログインエラー："+e.code;
 }
 };
 
-$("logout").onclick = async () => {
-await signOut(auth);
-};
-
-$("copy").onclick = async () => {
-try{
-await navigator.clipboard.writeText(
-$("uid").value
-);
-alert("UIDをコピーしました");
-}catch{
-$("uid").select();
-}
-};
+$("logout").onclick=()=>signOut(auth);
 
 onAuthStateChanged(auth,user=>{
-$("login").disabled=false;
+if(stopRooms)stopRooms();
+if(stopHistory)stopHistory();
 
-if(user){
-$("status").textContent="Google認証済み";
-$("login").hidden=true;
-$("logout").hidden=false;
-$("account").hidden=false;
-$("name").textContent=user.displayName||"";
-$("uid").value=user.uid;
-}else{
-$("status").textContent="ログインしてください";
-$("login").hidden=false;
-$("logout").hidden=true;
-$("account").hidden=true;
-$("uid").value="";
+stopRooms=null;
+stopHistory=null;
+history=[];
+render();
+
+$("dashboard").hidden=true;
+$("login").disabled=false;
+$("login").hidden=!!user;
+$("logout").hidden=!user;
+
+if(!user){
+$("status").textContent=
+"管理者アカウントでログインしてください";
+return;
 }
+
+if(user.uid!==ADMIN_UID){
+$("status").textContent=
+"このアカウントには管理者権限がありません";
+return;
+}
+
+$("status").textContent="管理者としてログイン中";
+$("dashboard").hidden=false;
+connectRooms();
 });
+
+["search","category","dateFilter"].forEach(id=>{
+$(id).addEventListener("input",render);
+});
+
+$("clearFilter").onclick=()=>{
+$("search").value="";
+$("category").value="";
+$("dateFilter").value="";
+render();
+};
 </script>
 </body>
 </html>
